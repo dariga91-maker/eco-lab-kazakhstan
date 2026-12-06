@@ -546,3 +546,98 @@ footer{background:#202422;border-top:1px solid #343b38;color:#9ba99f}
  .journal-table th{background:#e8eee9;color:#1d4b32}
  .journal-table td{color:#111}
 }
+
+
+/* ECO LAB v15 — clean white ecological theme */
+:root{
+ --green:#218653;--green2:#35ad70;--mint:#e5f7e9;--ink:#183e31;
+ --muted:#648174;--line:#d5eadb;--paper:#f5faf5;--white:#fff;
+ --shadow:0 12px 30px rgba(31,105,64,.08);
+}
+html,body{background:#f5faf5;color:#183e31}
+body{
+ background:
+  radial-gradient(ellipse at 8% 5%,rgba(116,202,116,.12),transparent 30%),
+  radial-gradient(ellipse at 94% 18%,rgba(255,205,93,.10),transparent 26%),
+  linear-gradient(145deg,#fbfdf9 0%,#f1f8f2 55%,#fbfcf5 100%);
+ color:#183e31
+}
+.topbar{height:72px;background:rgba(255,255,255,.96);border-bottom:1px solid #dcebe0;box-shadow:0 5px 22px rgba(31,105,64,.06)}
+.brand,.brand b{color:#194c35}.brand small,.save-state{color:#789184}
+.icon-button{background:#f4faf5;border-color:#d8eadd;color:#218653}
+.shell{max-width:1120px;padding:36px 28px 64px}
+.hero{
+ min-height:270px;padding:42px 42px 38px;margin:0 0 38px;
+ border:1px solid #d7ead9;border-radius:18px;
+ background:
+  radial-gradient(circle at 87% 28%,rgba(255,255,255,.72) 0 4px,transparent 5px),
+  radial-gradient(circle at 80% 72%,rgba(255,255,255,.48) 0 7px,transparent 8px),
+  linear-gradient(112deg,#e8f8e9 0%,#d8f2df 55%,#f3f8d9 100%);
+ box-shadow:0 16px 38px rgba(50,130,75,.09)
+}
+.hero:before{content:"";position:absolute;right:6%;top:-42%;width:360px;height:360px;border:1px solid rgba(46,143,82,.16);border-radius:50%;box-shadow:0 0 0 24px rgba(46,143,82,.045),0 0 0 54px rgba(46,143,82,.035)}
+.hero:after{content:"🌿";position:absolute;right:10%;bottom:-20px;font-size:170px;opacity:.12;filter:none;transform:rotate(-18deg)}
+.hero .eyebrow{color:#287c4c}.hero h1{color:#194b35;text-shadow:none}.hero h1 em{color:#26985b;text-shadow:none}
+.hero-copy{color:#557564}.hero-note{color:#668574}.hero-note span{color:#d59b2c}
+.pulse{background:#39b96d;box-shadow:0 0 0 5px rgba(57,185,109,.15)}
+.section-head h2,.lab-heading h2{color:#194b35}
+.step,.eyebrow,.group-tag{color:#218653}.muted,.section-copy{color:#718b7b}
+.group-card{
+ border:1px solid #dcebe0;border-radius:18px;color:#fff;
+ box-shadow:0 12px 28px rgba(35,105,60,.12)
+}
+.group-card:nth-child(1){background:linear-gradient(145deg,#0796ae,#16b9bd 72%,#58c99e)}
+.group-card:nth-child(2){background:linear-gradient(145deg,#659e20,#9fc52c 72%,#c3d65b)}
+.group-card:before{content:"";position:absolute;right:-25px;top:-42px;width:170px;height:170px;border:1px solid #ffffff4a;border-radius:50%;box-shadow:0 0 0 18px #ffffff14,0 0 0 38px #ffffff0b}
+.group-number{color:#ffffff55}.group-tag{color:#fff}
+.group-card strong,.group-desc,.group-regions,.card-arrow{color:#fff}
+.group-card:hover{transform:translateY(-4px);box-shadow:0 17px 34px rgba(35,105,60,.17)}
+.disclaimer{color:#778d7e}
+.back-link,.text-button{color:#218653}
+.group-chip,.count-chip{background:#e6f6e9;border:1px solid #cfe8d4;color:#287b4d}
+.map-card,.region-card,.sample-card,.lab-context,.analysis-panel,.metal-card,.journal-empty,.table-wrap{
+ background:linear-gradient(145deg,#fff,#f8fcf7);color:#204b37;border-color:#d8eadb;box-shadow:0 12px 30px rgba(31,105,64,.07)
+}
+.map-card,.region-card,.sample-card{border-radius:16px}
+.map-canvas{background:linear-gradient(135deg,#e5f5e9,#d4efdf);border-color:#cfe7d5}
+.map-point small{background:#fff;color:#245c3d;border:1px solid #cfe7d4}
+.map-point span{background:#dba83b}.map-point.selected span{background:#218653}
+.map-legend,.map-caption,.map-source{color:#718b7b}.map-source a{color:#218653}
+.region-card strong,.sample-card b{color:#234d38}
+.region-card small,.sample-card small{color:#718b7b}
+.region-card.chosen{background:#e9f8ec;border-color:#58ad75}
+.region-card.locked{background:#f2f7f3}
+.sample-icon{background:linear-gradient(145deg,#e0f6e5,#c9eed5)}
+.lab-hint{background:linear-gradient(100deg,#e7f7e9,#f5f9e7);border-color:#d5ebd8;color:#557764}
+.hint-icon{background:#d1efd8;color:#218653}
+.lab-context>span,.flask{background:linear-gradient(145deg,#e1f7e6,#d1efdc);border-color:#c8e8d0;color:#218653}
+.lab-context b,.analysis-panel b{color:#214b36}
+.lab-context small,.analysis-panel p{color:#6d8878}
+.metal-card{background:linear-gradient(155deg,#fff,#f7fcf6);border-color:#dcecdf}
+.metal-name{color:#285b40}
+.metal-card.selected{background:linear-gradient(155deg,#fff,#e8f8e9);border-color:#4aa66d}
+.analysis-panel{background:linear-gradient(145deg,#fff,#f2faf2)!important;border-color:#d4ead8!important}
+.analysis-ready-icon,.analysis-check{background:#e0f5e5;color:#218653}
+.analysis-ready b{color:#285b40}.analysis-ready p{color:#6d8878}
+.analysis-kicker{color:#288552}.analysis-status{color:#267b4c;background:#e5f6e8}
+.result-value{color:#218653}.analysis-element-badge{background:#e8f6e9}
+.analysis-result-meta span{color:#4e755b;background:#edf7ed}
+.primary-button,.primary-button:not(:disabled){background:linear-gradient(100deg,#218653,#48b96e);color:#fff;box-shadow:0 10px 25px rgba(35,133,79,.18);border:0}
+.secondary-button{background:#fff;border-color:#cfe5d3;color:#218653}
+.danger-link{color:#bd5a54}
+.journal-empty{color:#6d8878}.journal-empty b{color:#214b36}
+.table-wrap{border-radius:16px}
+.journal-table th{background:#e7f5e8;color:#38684b;border-color:#dcebe0}
+.journal-table td{border-color:#e1eee2;color:#294f39}
+.journal-table td b{color:#218653}
+.storage-note{color:#718a78}
+footer{background:transparent;border-color:#d7e9d9;color:#78917e}
+.toast{background:#1d6845;color:#fff}
+@media(max-width:720px){
+ .hero{padding:30px 24px;min-height:250px}
+ .hero:after{font-size:125px;right:1%;bottom:-15px}
+ .group-grid{grid-template-columns:1fr}
+}
+
+.ready-logo{width:62px;height:62px;flex:none;display:grid;place-items:center;background:#e5f7e9;border:1px solid #ccebd4;border-radius:18px;padding:7px;box-shadow:0 7px 18px rgba(33,134,83,.12)}
+.ready-logo svg{display:block;width:100%;height:100%}
