@@ -136,3 +136,21 @@ footer{border-color:rgba(128,190,222,.16);color:#7695aa}
 .group-card .group-tag{position:relative;z-index:1}
 .group-card strong,.group-card .group-desc,.group-card .group-regions{position:relative;z-index:1}
 @media(max-width:720px){.brand-logo{width:41px;height:41px}.group-emblem{width:64px;height:64px;right:46px;top:49px}}
+
+/* Group emblems: clean symbol, group title directly beneath */
+.group-number{display:none}
+.group-emblem{width:82px;height:82px;right:42px;top:28px}
+.group-card .group-tag{
+ position:absolute;right:36px;top:112px;z-index:2;
+ display:block;margin:0;padding:0;
+ color:#a5eaff;font-family:"Manrope","DM Sans",sans-serif;
+ font-size:13px;font-weight:800;letter-spacing:2px;
+ text-transform:uppercase;text-shadow:0 0 16px rgba(78,202,244,.35)
+}
+.group-card strong{padding-right:125px}
+.group-card .group-desc{padding-right:125px}
+@media(max-width:720px){
+ .group-emblem{width:68px;height:68px;right:25px;top:25px}
+ .group-card .group-tag{right:19px;top:94px;font-size:11px;letter-spacing:1.6px}
+ .group-card strong,.group-card .group-desc{padding-right:92px}
+}
