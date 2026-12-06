@@ -254,3 +254,21 @@ footer{border-color:#dce9df;color:#82988c}
 .sample-card b{font-size:18px;letter-spacing:.2px}
 #labSampleIcon{width:54px;height:54px;display:grid;place-items:center;border-radius:17px;background:#e8f6ec;overflow:hidden}
 #labSampleIcon svg{width:48px;height:48px}
+
+/* Elegant vivid metal selection cards */
+.metal-grid{gap:14px}
+.metal-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:154px;padding:16px 10px 14px;text-align:center;overflow:hidden;border:1px solid #dcebe0;border-radius:19px;background:linear-gradient(155deg,#fff 0%,#f7fbf8 100%);box-shadow:0 8px 22px rgba(42,99,66,.06);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.metal-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#43b985,#64c9bb);opacity:.8}
+.metal-orbit{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;margin:2px 0 9px;background:linear-gradient(145deg,#e8f7ee,#e1f2ed);box-shadow:inset 0 1px 2px rgba(255,255,255,.9),0 5px 12px rgba(48,110,75,.09)}
+.metal-orbit svg{width:48px;height:48px;overflow:visible}
+.metal-orbit .nucleus{fill:#299768}.metal-orbit .orbit-line{fill:none;stroke:#59b98a;stroke-width:2}.metal-orbit .electron{fill:#e9a83e;stroke:#fff;stroke-width:1}
+.metal-symbol{font-family:"Georgia","Times New Roman",serif;font-size:25px;line-height:1.1;font-weight:700;font-style:italic;letter-spacing:.3px;color:#286c50}
+.metal-card small{margin-top:5px;font-family:"Trebuchet MS",Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:.25px;color:#6b8577}
+.metal-card[data-metal="Pb"] .metal-orbit{background:linear-gradient(145deg,#f0e9ff,#e5dcfa)}.metal-card[data-metal="Pb"] .nucleus{fill:#8061c9}.metal-card[data-metal="Pb"] .orbit-line{stroke:#9a83d9}
+.metal-card[data-metal="Cd"] .metal-orbit{background:linear-gradient(145deg,#e3f8f5,#d5f0e9)}.metal-card[data-metal="Cd"] .nucleus{fill:#229d91}.metal-card[data-metal="Cd"] .orbit-line{stroke:#42b7a6}
+.metal-card[data-metal="Hg"] .metal-orbit{background:linear-gradient(145deg,#e5f1ff,#d9e8fb)}.metal-card[data-metal="Hg"] .nucleus{fill:#347ec5}.metal-card[data-metal="Hg"] .orbit-line{stroke:#5a9cda}
+.metal-card[data-metal="Cr6"] .metal-orbit{background:linear-gradient(145deg,#e8f5dc,#d9edc9)}.metal-card[data-metal="Cr6"] .nucleus{fill:#6caa3e}.metal-card[data-metal="Cr6"] .orbit-line{stroke:#83bd59}
+.metal-card[data-metal="Zn"] .metal-orbit{background:linear-gradient(145deg,#fff3dc,#fbe8c6)}.metal-card[data-metal="Zn"] .nucleus{fill:#d18a2e}.metal-card[data-metal="Zn"] .orbit-line{stroke:#e2a94e}
+.metal-card.selected{border:1.5px solid #4ca978;background:linear-gradient(155deg,#f0faf2,#e6f5eb);box-shadow:0 0 0 3px rgba(76,169,120,.12),0 10px 25px rgba(42,119,75,.1);transform:translateY(-2px)}
+.metal-card.selected .metal-symbol{color:#1d8656}.metal-card:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(42,99,66,.11);border-color:#a9d8b9}
+@media(max-width:420px){.metal-card{min-height:138px}.metal-orbit{width:51px;height:51px}.metal-orbit svg{width:43px;height:43px}}
