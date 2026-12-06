@@ -237,3 +237,20 @@ footer{border-color:#dce9df;color:#82988c}
 @media(max-width:720px){
  .hero{background:linear-gradient(145deg,#e2f1e6,#f1f8f2)}
 }
+
+/* Bright illustrated icons for research media */
+.sample-card{position:relative;overflow:hidden}
+.sample-icon{
+ width:88px;height:88px;display:grid;place-items:center;
+ border:0;border-radius:25px;background:transparent;
+ box-shadow:0 9px 22px rgba(48,111,79,.12);margin-bottom:18px;
+ transition:transform .25s ease,filter .25s ease
+}
+.sample-icon svg{display:block;width:100%;height:100%;filter:drop-shadow(0 5px 8px rgba(28,92,67,.13))}
+.sample-card:hover .sample-icon{transform:translateY(-3px) scale(1.06);filter:saturate(1.15)}
+.sample-icon-air{background:linear-gradient(145deg,#e6f9ff,#d8efff)}
+.sample-icon-soil{background:linear-gradient(145deg,#f1f9df,#e0f2d9)}
+.sample-icon-water{background:linear-gradient(145deg,#e0fbf8,#d9efff)}
+.sample-card b{font-size:18px;letter-spacing:.2px}
+#labSampleIcon{width:54px;height:54px;display:grid;place-items:center;border-radius:17px;background:#e8f6ec;overflow:hidden}
+#labSampleIcon svg{width:48px;height:48px}
