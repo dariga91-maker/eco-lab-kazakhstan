@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b45">
+  <meta name="description" content="ECO LAB — виртуальная экологическая лаборатория для учебного исследования Казахстана.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>ECO LAB — Экологический мониторинг Казахстана</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="homeLink" aria-label="ECO LAB — главная">
+      <span class="brand-mark">E</span>
+      <span><b>ECO LAB</b><small>ЭКОЛОГИЧЕСКАЯ ЛАБОРАТОРИЯ</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="save-state" id="saveState">● Данные сохраняются на устройстве</span>
+      <button class="icon-button" id="journalTop" title="Журнал исследований" aria-label="Журнал">☷</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="screen active" id="screen-home">
+      <div class="hero">
+        <div class="eyebrow"><span class="pulse"></span> ВИРТУАЛЬНАЯ ЭКОЛОГИЧЕСКАЯ ЛАБОРАТОРИЯ</div>
+        <h1>Исследуй.<br><em>Измеряй.</em> Анализируй.</h1>
+        <p class="hero-copy">Изучи содержание тяжёлых металлов в образцах воздуха, почвы и воды разных регионов Казахстана.</p>
+        <div class="hero-note"><span>✦</span> Учебное моделирование · 4 региона · 3 среды исследования</div>
+      </div>
+      <div class="section-head">
+        <div><span class="step">ШАГ 01</span><h2>Выбери исследовательскую группу</h2></div>
+        <span class="muted">Выбор определяет доступные регионы и металлы</span>
+      </div>
+      <div class="group-grid">
+        <button class="group-card" data-group="1">
+          <span class="group-number">01</span><span class="group-tag">ГРУППА 1</span>
+          <strong>Pb · Cd · Hg</strong><span class="group-desc">Свинец, кадмий, ртуть</span>
+          <span class="group-regions">Восточно-Казахстанская + Северо-Казахстанская области</span>
+          <span class="card-arrow">→</span>
+        </button>
+        <button class="group-card" data-group="2">
+          <span class="group-number">02</span><span class="group-tag">ГРУППА 2</span>
+          <strong>Cr⁶⁺ · Zn²⁺ · Hg</strong><span class="group-desc">Хром, цинк, ртуть</span>
+          <span class="group-regions">Актюбинская + Карагандинская области</span>
+          <span class="card-arrow">→</span>
+        </button>
+      </div>
+      <p class="disclaimer">Все концентрации в ECO LAB — условные учебные значения. Они не являются результатами реального экологического мониторинга.</p>
+    </section>
+
+    <section class="screen" id="screen-map">
+      <button class="back-link" data-back="home">← На главную</button>
+      <div class="section-head">
+        <div><span class="step">ШАГ 02</span><h2>Выбери регион исследования</h2></div>
+        <span class="group-chip" id="activeGroupChip"></span>
+      </div>
+      <p class="section-copy">На карте отмечены все четыре территории проекта. Тебе доступны два региона твоей группы.</p>
+      <div class="map-layout">
+        <div class="map-card">
+          <div class="map-label">КАРТА ИССЛЕДОВАНИЯ · КАЗАХСТАН</div>
+          <div class="map-canvas" id="mapCanvas">
+            <img class="kz-map-image" src="https://raw.githubusercontent.com/galymorg/new_qazaqstan_GeoJSON/main/kazakhstan-regions-map-accurate.svg" alt="Карта административных регионов Казахстана с границами областей" loading="eager">
+            <button class="map-point" style="left:54%;top:13%" data-region="north" aria-label="Северо-Казахстанская область"><span>2</span><small>СКО</small></button>
+            <button class="map-point" style="left:88%;top:37%" data-region="east" aria-label="Восточно-Казахстанская область"><span>1</span><small>ВКО</small></button>
+            <button class="map-point" style="left:29%;top:44%" data-region="aktobe" aria-label="Актюбинская область"><span>3</span><small>Актобе</small></button>
+            <button class="map-point" style="left:64%;top:46%" data-region="karaganda" aria-label="Карагандинская область"><span>4</span><small>Караганда</small></button>
+          </div>
+          <div class="map-legend"><span><i class="legend-dot" style="background:#d94f55"></i> Территории исследования</span><span><i class="legend-dot disabled-dot"></i> Недоступно этой группе</span></div>
+          <p class="map-caption">Голубая палитра обозначает лабораторную среду, красные маркеры — четыре территории исследования. Административные границы показаны на карте Казахстана.</p>
+          <p class="map-source">Источник геометрии: <a href="https://github.com/galymorg/new_qazaqstan_GeoJSON" target="_blank" rel="noopener">Kazakhstan Regions Map</a>, лицензия MIT.</p>
+        </div>
+        <div class="region-list" id="regionList"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-sample">
+      <button class="back-link" data-back="map">← К выбору региона</button>
+      <div class="section-head"><div><span class="step">ШАГ 03</span><h2>Выбери тип образца</h2></div><span class="group-chip" id="sampleRegionChip"></span></div>
+      <p class="section-copy">Выбери объект исследования, который будет поступать в виртуальную лабораторию.</p>
+      <div class="sample-grid">
+        <button class="sample-card" data-sample="air"><span class="sample-icon">◌</span><b>Воздух</b><small>Атмосферный образец</small><span class="sample-arrow">→</span></button>
+        <button class="sample-card" data-sample="soil"><span class="sample-icon">▤</span><b>Почва</b><small>Почвенный образец</small><span class="sample-arrow">→</span></button>
+        <button class="sample-card" data-sample="water"><span class="sample-icon">◒</span><b>Вода</b><small>Водный образец</small><span class="sample-arrow">→</span></button>
+      </div>
+      <div class="lab-hint"><span class="hint-icon">i</span><span><b>Как проходит анализ?</b><br>Выбери металл, запусти виртуальное исследование и зафиксируй полученную концентрацию в журнале.</span></div>
+    </section>
+
+    <section class="screen" id="screen-lab">
+      <button class="back-link" data-back="sample">← К выбору образца</button>
+      <div class="lab-heading"><div><span class="step">ШАГ 04</span><h2>Лабораторный анализ</h2></div><span class="group-chip" id="labRegionChip"></span></div>
+      <div class="lab-context"><span id="labSampleIcon">◌</span><div><b id="labSampleName">Воздух</b><small>Выбери металл для исследования</small></div></div>
+      <div class="metal-grid" id="metalGrid"></div>
+      <div class="analysis-panel" id="analysisPanel">
+        <div class="flask">⚗</div>
+        <div><b>Готов к анализу</b><p>Выбери металл, затем нажми «Провести анализ».</p></div>
+      </div>
+      <button class="primary-button" id="analyzeButton" disabled>Провести анализ <span>→</span></button>
+      <button class="text-button" id="openJournal">Открыть журнал исследований</button>
+    </section>
+
+    <section class="screen" id="screen-journal">
+      <button class="back-link" id="journalBack">← Вернуться к исследованию</button>
+      <div class="section-head"><div><span class="step">РЕЗУЛЬТАТЫ</span><h2>Журнал исследований</h2></div><span class="count-chip" id="resultCount">0 анализов</span></div>
+      <p class="section-copy">Здесь отображаются только анализы, которые ты действительно выполнил(а) на этом устройстве.</p>
+      <div class="journal-empty" id="journalEmpty"><div>▤</div><b>Пока нет выполненных анализов</b><p>Проведи первый анализ — результат появится в журнале.</p></div>
+      <div class="table-wrap" id="journalTableWrap" hidden>
+        <table class="journal-table"><thead><tr><th>Регион</th><th>Среда</th><th>Металл</th><th>Концентрация</th><th>Дата</th></tr></thead><tbody id="journalBody"></tbody></table>
+      </div>
+      <div class="export-row">
+        <button class="secondary-button" id="downloadCsv">↓ Скачать CSV</button>
+        <button class="secondary-button" id="downloadJson">↓ Резервная копия</button>
+        <button class="secondary-button" id="printJournal">Печать / PDF</button>
+      </div>
+      <button class="danger-link" id="resetAll">Начать заново — очистить журнал</button>
+      <p class="storage-note">Данные хранятся в браузере этого устройства. При очистке данных браузера или переходе на другое устройство журнал может быть потерян. Сохраняй резервную копию.</p>
+    </section>
+  </main>
+
+  <footer><span>© ECO LAB</span><span>Учебное моделирование · Казахстан</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "ECO LAB — Экологический мониторинг Казахстана",
+  "short_name": "ECO LAB",
+  "description": "Учебная виртуальная экологическая лаборатория",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7faf7",
+  "theme_color": "#176b45",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
