@@ -294,3 +294,121 @@ footer{border-color:#dce9df;color:#82988c}
 .analysis-result-meta{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid #e3eee6;padding-top:13px}.analysis-result-meta span{font-size:10px;font-weight:700;color:#5e806c;background:#eff7f0;border-radius:20px;padding:7px 10px}.analysis-footnote{font-size:9px!important;color:#879b8e!important;margin:13px 0 0!important;line-height:1.45}
 .primary-button{border-radius:15px;font:800 13px "Manrope",sans-serif;letter-spacing:.1px;min-height:52px}.primary-button:not(:disabled){background:linear-gradient(105deg,#25885c,#43b77d);box-shadow:0 10px 24px rgba(39,134,92,.2)}
 @media(max-width:600px){.metal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metal-card{min-height:176px}.metal-emblem{width:80px;height:80px}.analysis-result{padding:18px}.analysis-result-main{padding:18px 0 15px}}
+
+
+/* ECO LAB v13 — bright nature-inspired visual refresh */
+:root{
+ --green:#218653;--green2:#35ad70;--mint:#e5f7e9;--ink:#183e31;
+ --muted:#648174;--line:#d5eadb;--paper:#f1f8ef;--white:#fff;
+ --shadow:0 14px 34px rgba(31,105,64,.09);
+}
+html{background:#f1f8ef}
+body{
+ color:#183e31;
+ background:
+  radial-gradient(ellipse at 8% 7%,rgba(116,202,116,.22),transparent 27%),
+  radial-gradient(ellipse at 94% 18%,rgba(255,205,93,.19),transparent 24%),
+  radial-gradient(ellipse at 82% 88%,rgba(66,177,132,.13),transparent 28%),
+  linear-gradient(145deg,#f4faef 0%,#edf8f2 48%,#f8faed 100%);
+}
+.topbar{
+ background:rgba(255,255,255,.91);backdrop-filter:blur(16px);
+ border-bottom:1px solid #d8ead9;box-shadow:0 5px 24px rgba(38,100,60,.07)
+}
+.brand{color:#194c35}.brand small,.save-state{color:#6e8c78}
+.brand-mark{background:linear-gradient(145deg,#43b875,#19794d)}
+.icon-button{background:#f2faf2;border-color:#d4e9d8;color:#238451}
+.hero{
+ background:
+  radial-gradient(circle at 86% 30%,rgba(255,255,255,.22) 0 3px,transparent 4px),
+  radial-gradient(circle at 78% 72%,rgba(255,255,255,.17) 0 5px,transparent 6px),
+  linear-gradient(115deg,#176b48 0%,#27965d 54%,#72bd58 100%);
+ border:1px solid rgba(37,129,76,.2);
+ box-shadow:0 22px 55px rgba(39,125,73,.2),inset 0 1px rgba(255,255,255,.22);
+}
+.hero:before{
+ width:330px;height:330px;right:-80px;top:-155px;
+ border:2px solid rgba(255,255,255,.2);
+ box-shadow:0 0 0 24px rgba(255,255,255,.07),0 0 0 52px rgba(255,255,255,.045)
+}
+.hero:after{
+ content:"🌿";width:auto;height:auto;right:40px;bottom:12px;
+ background:none;filter:none;font-size:66px;opacity:.22;transform:rotate(-18deg)
+}
+.eyebrow,.step,.group-tag{color:#218653}
+.hero .eyebrow{color:#d8ffe4}.hero h1{color:#fff}
+.hero h1 em{color:#d6ff91;text-shadow:0 2px 20px rgba(15,70,35,.2)}
+.hero-copy{color:#e5f8e8}.hero-note{color:#d5f2d9}
+.hero-note span{color:#ffe48a}
+.pulse{background:#d5ff8b;box-shadow:0 0 0 5px rgba(222,255,164,.2),0 0 18px #cfff83}
+.section-head h2,.lab-heading h2{color:#194b35}
+.muted,.section-copy{color:#6c8878}
+.group-card,.map-card,.region-card,.sample-card,.lab-context,.analysis-panel,.metal-card,.journal-empty,.table-wrap{
+ color:#204b37;background:linear-gradient(145deg,#fff 0%,#f7fcf5 100%);
+ border:1px solid #d8ead9;box-shadow:0 13px 32px rgba(40,112,66,.075)
+}
+.group-card{border-radius:23px}
+.group-card:before{background:radial-gradient(circle,rgba(112,197,90,.2),transparent 68%)}
+.group-card strong{color:#218653}
+.group-desc,.group-regions,.region-card small{color:#698473}
+.group-number{color:#dcefe0}
+.group-card:hover,.sample-card:hover{border-color:#82c99a;box-shadow:0 18px 38px rgba(40,112,66,.13)}
+.group-chip,.count-chip{background:#e4f6e7;border:1px solid #cce9d2;color:#247b4d}
+.map-card{background:linear-gradient(145deg,#fff,#f1faef)}
+.map-canvas{background:linear-gradient(135deg,#dff4e6,#ccebd9);border-color:#c6e6cf}
+.map-point span{background:#e0a63b;box-shadow:0 0 0 5px rgba(224,166,59,.16),0 3px 9px rgba(31,73,45,.2)}
+.map-point.selected span{background:#218653;box-shadow:0 0 0 7px rgba(33,134,83,.18)}
+.map-point small{color:#245c3d;background:#fff;border-color:#cfe7d4}
+.map-legend,.map-caption,.map-source{color:#6e8978}
+.map-source a{color:#218653}
+.region-card strong{color:#234d38}.region-card .region-code{color:#218653}
+.region-card.chosen{background:#e9f8ec;border-color:#58ad75}
+.sample-icon{background:linear-gradient(145deg,#e0f6e5,#c9eed5);color:#218653}
+.sample-card b{color:#214b36}.sample-card small{color:#718b7b}
+.lab-hint{background:linear-gradient(100deg,#e4f6e9,#f4f9df);border-color:#d2ebd6;color:#557764}
+.hint-icon{background:#d1efd8;color:#218653}
+.lab-context>span,.flask{background:linear-gradient(145deg,#e1f7e6,#d1efdc);border-color:#c8e8d0;color:#218653}
+.lab-context b,.analysis-panel b{color:#214b36}
+.lab-context small,.analysis-panel p{color:#6d8878}
+.metal-card{background:linear-gradient(155deg,#fff,#f7fcf6);border-color:#dcecdf}
+.metal-card b,.metal-card .metal-name{color:#285b40}
+.metal-card.selected{background:linear-gradient(155deg,#fff,#e8f8e9);border-color:#4aa66d}
+.analysis-panel{background:linear-gradient(145deg,#fff,#f2faf2)!important;border-color:#d4ead8!important}
+.analysis-ready-icon,.analysis-check{background:#e0f5e5;color:#218653}
+.analysis-ready b{color:#285b40}.analysis-ready p{color:#6d8878}
+.analysis-kicker{color:#288552}.analysis-status{color:#267b4c;background:#e5f6e8}
+.result-value{color:#218653}
+.analysis-element-badge{background:#e8f6e9}
+.analysis-result-meta span{color:#4e755b;background:#edf7ed}
+.primary-button,.primary-button:not(:disabled){
+ background:linear-gradient(100deg,#218653,#48b96e);color:#fff;
+ box-shadow:0 10px 25px rgba(35,133,79,.2);border:1px solid rgba(255,255,255,.35)
+}
+.primary-button:hover{filter:brightness(1.06)}
+.secondary-button{background:#fff;border-color:#cfe5d3;color:#218653}
+.text-button,.back-link{color:#218653}
+.journal-empty{color:#6d8878}.journal-empty b{color:#214b36}
+.journal-table{font-size:15px;min-width:700px}
+.journal-table th{background:#e7f5e8;color:#38684b;font-size:12px;letter-spacing:.5px;padding:17px 16px}
+.journal-table td{padding:18px 16px;border-color:#e1eee2;color:#294f39;font-size:15px;line-height:1.45}
+.journal-table td b{font-size:16px;color:#218653}
+.table-wrap{border-radius:18px;box-shadow:0 14px 32px rgba(40,112,66,.08)}
+.storage-note{color:#718a78;font-size:12px}
+.disclaimer{color:#6e8877}
+footer{border-color:#d7e9d9;color:#78917e}
+.toast{background:#1d6845;border-color:rgba(255,255,255,.2)}
+/* Small ecological details throughout the interface */
+.section-head .step:before{content:"✿";font-size:13px;margin-right:7px;color:#e0a63b}
+.lab-heading .step:before{content:"♻";font-size:14px;margin-right:7px;color:#35a66a}
+.journal-empty>div{color:#53a96e}
+@media(max-width:720px){
+ body{background:linear-gradient(145deg,#f1f8ef,#eaf6ef 55%,#f8faed)}
+ .hero{background:linear-gradient(125deg,#176b48,#29985f 62%,#79bf5b)}
+ .journal-table{font-size:14px;min-width:650px}
+ .journal-table th{font-size:11px;padding:14px 12px}
+ .journal-table td{font-size:14px;padding:15px 12px}
+ .journal-table td b{font-size:15px}
+}
+@media print{
+ .journal-table{font-size:12px}.journal-table th,.journal-table td{padding:10px}
+}
