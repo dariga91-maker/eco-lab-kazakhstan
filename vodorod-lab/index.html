@@ -219,6 +219,65 @@ body{background:radial-gradient(ellipse at 12% 8%,#d9f2ee 0,transparent 38%),rad
 #experiment2 .route-next{border-color:#a9d6cf;background:linear-gradient(110deg,#f0faf7,#dff2ed)}
 @media(max-width:700px){.route-heading{align-items:flex-start}.route-next{align-items:stretch;flex-direction:column}.route-next .btn{width:100%}.route-total{font-size:10px;padding:9px 11px}}
 @media(prefers-reduced-motion:reduce){.atom-electron-orbit{animation:none}}
+
+/* === FINAL OVERRIDE: remove all red, brown and beige tones === */
+:root{
+ --bg:#effbfc!important;--panel:#fbffff!important;--panel2:#e2f5f6!important;
+ --line:#b8e1e5!important;--cyan:#159eaa!important;--blue:#398fc2!important;
+ --gold:#39aeb0!important;--text:#244f5b!important;--muted:#648b96!important;
+ --green:#4b9f88!important;--red:#398fc2!important;
+ --shadow:0 16px 38px rgba(40,125,145,.10)!important
+}
+html,body{background:#effbfc!important;color:#244f5b!important}
+body{
+ background:
+ radial-gradient(ellipse at 12% 8%,#d8f4f5 0,transparent 40%),
+ radial-gradient(ellipse at 88% 20%,#dceefa 0,transparent 38%),
+ linear-gradient(145deg,#fbffff 0%,#edf9fb 58%,#e3f3f7 100%)!important
+}
+.hero h1 span{background:linear-gradient(90deg,#159eaa,#398fc2)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.hero p,.intro,.experience-desc,.lab-screen p,.card p{color:#648b96!important}
+.hero-visual.atom-hero,.hero-visual{
+ background:radial-gradient(circle at 50% 48%,#d2f0f2,transparent 53%),linear-gradient(145deg,#fbffff,#e4f3f8)!important;
+ border-color:#b8e1e5!important;box-shadow:0 15px 38px rgba(40,125,145,.10)!important
+}
+.atom-hero .visual-caption{color:#398c9a!important}
+.experience-card,.card,.lab-screen,.quizbox,.simulator,.atom-panel{
+ background:linear-gradient(145deg,#fbffff,#e8f5f8)!important;
+ border-color:#b8e1e5!important;color:#244f5b!important;
+ box-shadow:0 12px 30px rgba(40,125,145,.09)!important
+}
+.experience-card:hover{border-color:#48b8c2!important}
+.experience-number,.experience-action,.kicker,.eyebrow{color:#168f9c!important}
+.experience-icon{background:linear-gradient(145deg,#9ce2e3,#48b7c1)!important;color:#fff!important}
+.lab-screen h3,.card h3,.section h2,.route-heading h2{color:#244f5b!important}
+.lab-stage,.apparatus{
+ background:radial-gradient(circle at 50% 45%,#d2edf1,#eff9fb 72%)!important;
+ border-color:#b8e1e5!important
+}
+.lab-step{background:#fbffff!important;border-color:#b8e1e5!important;color:#244f5b!important}
+.lab-step small{color:#648b96!important}
+.lab-step .num{background:#d9f0f3!important;color:#168f9c!important}
+.lab-step.done{border-color:#91cbb8!important;background:#e9f6f1!important}
+.btn{background:linear-gradient(120deg,#48b8bd,#278fae)!important;color:#fff!important;box-shadow:0 6px 18px #278fae25!important}
+.btn.secondary,.back-link{background:#e4f3f7!important;color:#287f91!important;border-color:#b8dce5!important}
+.lab-feedback{background:#e8f6f2!important;border-color:#a9d5c4!important;color:#397b69!important}
+.lab-warning{background:#e8f4f8!important;border-color:#b8dce5!important;color:#39758a!important}
+.equation{background:#e7f4f7!important;border-color:#b8dce5!important;color:#244f5b!important}
+.equation span{color:#168f9c!important}
+.pill,.stat,.score{background:#fbffff!important;border-color:#b8e1e5!important;color:#648b96!important}
+.route-total{background:#fbffff!important;border-color:#b8e1e5!important;color:#168f9c!important}
+.route-line{background:#d8edf0!important}
+.route-line-fill{background:linear-gradient(90deg,#72d0ce,#258fae)!important}
+.route-next,.route-next#experiment2{
+ background:linear-gradient(110deg,#fbffff,#e4f4f7)!important;border-color:#b8e1e5!important
+}
+.route-next b{color:#244f5b!important}.route-next span{color:#648b96!important}
+.footer{border-top-color:#b8e1e5!important;color:#648b96!important}
+.nav{background:rgba(239,250,251,.94)!important;border-color:#b8dce5!important}
+.nav button{background:#e5f3f6!important;border-color:#b8dce5!important;color:#397f8c!important}
+.nav button.active{background:linear-gradient(115deg,#48b8bd,#398fc2)!important;color:#fff!important}
+
 </style>
 </head>
 <body>
