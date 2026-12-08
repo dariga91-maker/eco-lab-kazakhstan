@@ -175,6 +175,50 @@ body{background:radial-gradient(ellipse at 12% 8%,#f7e8df 0,transparent 38%),rad
 .pill,.stat,.score{background:#fffaf6;border-color:#e4d1c7;color:#806e66}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero-visual.atom-hero{min-height:210px}}
 @media(prefers-reduced-motion:reduce){.atom-electron-orbit{animation:none}}
+
+/* === Светлая голубовато-бирюзовая тема === */
+:root{--bg:#edf9f8;--panel:#f8fdfc;--panel2:#dff3f0;--line:#b9ded9;--cyan:#249f9c;--blue:#4cabb5;--gold:#b98d70;--text:#294d50;--muted:#68888a;--green:#5f9c86;--red:#b97878;--shadow:0 16px 38px rgba(54,128,128,.10)}
+body{background:radial-gradient(ellipse at 12% 8%,#d9f2ee 0,transparent 38%),radial-gradient(ellipse at 88% 20%,#dceff2 0,transparent 36%),linear-gradient(145deg,#f8fcfa,#e8f5f3 65%,#e1f0ef);color:#294d50}
+.hero h1 span{background:linear-gradient(90deg,#319f9c,#65b8b5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p,.intro{color:#68888a}
+.hero-visual.atom-hero{background:radial-gradient(circle at 50% 48%,#d4eeeb,transparent 52%),linear-gradient(145deg,#f9fdfb,#e4f2f0);border:1px solid #b9ded9;box-shadow:0 15px 38px rgba(54,128,128,.10)}
+.atom-hero .visual-caption{color:#548d8b}
+.atom-hero svg ellipse{stroke:#72bcb5}
+.atom-hero svg circle{filter:drop-shadow(0 0 5px #74c5bf66)}
+.experience-card{background:linear-gradient(145deg,#fbfefd,#e6f5f2);border-color:#b9ded9;color:#31595a;box-shadow:0 12px 30px rgba(54,128,128,.09)}
+.experience-card:hover{border-color:#69b9b2;box-shadow:0 18px 38px rgba(54,150,145,.14)}
+.experience-number,.experience-action{color:#268f8b}
+.experience-icon{background:linear-gradient(145deg,#9cdbd3,#5ebbb4);color:#f7ffff;box-shadow:0 0 22px #5ebbb433}
+.experience-desc{color:#68888a}
+.section:not(.active){display:none!important}.section.active{display:block!important}
+.card,.lab-screen,.quizbox,.simulator{background:linear-gradient(145deg,#fbfefd,#eaf6f4);border-color:#c3e1dc;box-shadow:0 12px 30px rgba(54,128,128,.08)}
+.lab-screen h3,.card h3,.section h2{color:#31595a}
+.lab-screen p,.card p{color:#68888a}
+.lab-stage,.apparatus{background:radial-gradient(circle at 50% 45%,#d0ebe7,#edf8f6 72%)}
+.lab-step{background:#f8fdfc;border-color:#c3e1dc;color:#31595a}
+.lab-step small{color:#68888a}.lab-step .num{background:#d9efeb;color:#268f8b}
+.lab-step.done{border-color:#91c9ad;background:#e8f4ec}
+.btn{background:linear-gradient(120deg,#65bcb5,#359f9e);color:#fff;box-shadow:0 6px 18px #359f9e25}
+.btn.secondary{background:#e2f2ef;color:#397b79;border-color:#b9ded9}
+.lab-feedback{background:#e8f4ec;border-color:#a9d2b6;color:#47775e}
+.lab-warning{background:#f3f4e9;border-color:#d9d9b6;color:#77764f}
+.equation{background:#e8f4f2;border-color:#c3e1dc;color:#31595a}.equation span{color:#268f8b}
+.back-link{background:#e2f2ef;color:#397b79;border-color:#b9ded9}
+.footer{border-top-color:#c3e1dc;color:#789695}
+.kicker,.eyebrow{color:#268f8b;text-shadow:none}
+.pill,.stat,.score{background:#f8fdfc;border-color:#c3e1dc;color:#68888a}
+.route-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:30px 0 12px}
+.route-heading h2{font-size:30px;margin:7px 0;color:#31595a}
+.route-heading p{margin:0;color:#68888a;font-size:14px;line-height:1.5}
+.route-total{padding:11px 16px;border:1px solid #b9ded9;border-radius:13px;background:#f8fdfc;color:#268f8b;font-size:11px;font-weight:900;letter-spacing:.12em;white-space:nowrap}
+.route-line{height:7px;background:#d5ebe7;border-radius:99px;overflow:hidden;margin:18px 0}
+.route-line-fill{display:block;width:50%;height:100%;border-radius:99px;background:linear-gradient(90deg,#73c7bd,#319f9c)}
+.route-next{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:18px;padding:17px 18px;border:1px solid #b9ded9;border-radius:16px;background:linear-gradient(110deg,#f8fdfc,#e5f4f1)}
+.route-next b{display:block;color:#31595a;font-size:14px;margin-bottom:4px}.route-next span{display:block;color:#68888a;font-size:12px}
+#lab .route-next .btn{white-space:nowrap}
+#experiment2 .route-next{border-color:#a9d6cf;background:linear-gradient(110deg,#f0faf7,#dff2ed)}
+@media(max-width:700px){.route-heading{align-items:flex-start}.route-next{align-items:stretch;flex-direction:column}.route-next .btn{width:100%}.route-total{font-size:10px;padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){.atom-electron-orbit{animation:none}}
 </style>
 </head>
 <body>
@@ -199,8 +243,9 @@ body{background:radial-gradient(ellipse at 12% 8%,#f7e8df 0,transparent 38%),rad
 <div class="stats"><div class="stat"><b>№ 1</b><span>Порядковый номер</span></div><div class="stat"><b>H₂</b><span>Формула простого вещества</span></div><div class="stat"><b>5</b><span>Исследовательских станций</span></div></div>
 <nav class="nav experience-picker" aria-label="Выбор опыта"></nav>
 <section class="section active" id="experienceSelect">
- <div class="section-head"><div><div class="kicker">ВЫБЕРИ МАРШРУТ ИССЛЕДОВАНИЯ</div><h2>С чего начнём?</h2></div><span class="group-chip">2 виртуальных опыта</span></div>
- <p class="intro">Выбери этап лабораторной работы. Каждый опыт откроется на отдельном экране, а вернуться к выбору можно в любой момент.</p>
+ <div class="route-heading"><div><div class="kicker">H₂ LAB · МАРШРУТ ИССЛЕДОВАТЕЛЯ</div><h2>Путь исследования</h2><p>Пройди две станции последовательно: от получения водорода к изучению его свойства.</p></div><div class="route-total">2 ЭТАПА</div></div>
+ <div class="route-line"><span class="route-line-fill"></span></div>
+ <p class="intro">Выбери первую станцию. После её завершения можно перейти ко второму этапу — как в интерактивной карте ECO LAB 11.</p>
  <div class="experience-grid">
   <button class="experience-card" data-tab="lab"><span class="experience-number">ШАГ 01</span><span class="experience-icon">⚗</span><strong>Получение водорода</strong><span class="experience-desc">Виртуальная установка · реакционная колба · сбор газа над водой</span><span class="experience-action">Открыть опыт <b>→</b></span></button>
   <button class="experience-card" data-tab="experiment2"><span class="experience-number">ШАГ 02</span><span class="experience-icon">H₂</span><strong>Свойства водорода</strong><span class="experience-desc">Отдельная пробирка с газом · виртуальная качественная проба</span><span class="experience-action">Открыть опыт <b>→</b></span></button>
@@ -228,7 +273,7 @@ body{background:radial-gradient(ellipse at 12% 8%,#f7e8df 0,transparent 38%),rad
 <div class="callout" style="margin-top:15px"><strong>Важно запомнить:</strong> водород бесцветен, не имеет запаха, плохо растворяется в воде и обладает очень малой плотностью. Сам по себе он не является источником кислорода и не поддерживает горение.</div>
 </section>
 <section class="section" id="lab">
-<button class="back-link" data-tab="experienceSelect">← К выбору опытов</button>
+<button class="back-link" data-tab="experienceSelect">← К карте маршрута</button>
 <div class="section-head"><div><div class="kicker">ШАГ 01 · ВИРТУАЛЬНАЯ ЛАБОРАТОРИЯ</div><h2>Получение водорода</h2></div></div>
 <p class="intro">Ты — исследователь виртуальной лаборатории. Изучи аппарат: в реакционной колбе моделируется взаимодействие цинка с разбавленной соляной кислотой, а выделяющийся водород поступает по газоотводной трубке в перевёрнутую пробирку и собирается вытеснением воды.</p>
 
@@ -268,7 +313,7 @@ body{background:radial-gradient(ellipse at 12% 8%,#f7e8df 0,transparent 38%),rad
 </div>
 
 <p id="labStageCaption">Виртуальный аппарат готов. Рассмотри путь газа: колба → газоотводная трубка → перевёрнутая пробирка над водой.</p>
-<div class="lab-actions"><button class="btn secondary" id="labReset">↺ Начать сначала</button><button class="btn secondary" id="labSoundTest">♫ Проверить звук</button></div>
+<div class="lab-actions"><button class="btn secondary" id="labReset">↺ Начать сначала</button><button class="btn secondary" id="labSoundTest">♫ Проверить звук</button></div><div class="route-next"><div><b>Станция 01 завершена?</b><span>Переходи к изучению свойств водорода</span></div><button class="btn" data-tab="experiment2">Следующая станция →</button></div>
 <div class="lab-feedback" id="labFeedback" aria-live="polite"></div>
 </div>
 <div class="lab-screen">
@@ -298,7 +343,7 @@ body{background:radial-gradient(ellipse at 12% 8%,#f7e8df 0,transparent 38%),rad
 <div class="match-hint second-hint" id="secondHint">Спичка находится над пробиркой</div>
 </div>
 <p id="secondCaption">Пробирка отдельно от установки первого опыта. В ней условно показан собранный водород.</p>
-<div class="lab-actions"><button class="btn" id="secondTest">Провести виртуальную пробу</button><button class="btn secondary" id="secondReset">Повторить</button></div>
+<div class="lab-actions"><button class="btn" id="secondTest">Провести виртуальную пробу</button><button class="btn secondary" id="secondReset">Повторить</button></div><div class="route-next"><div><b>Маршрут завершён!</b><span>Ты прошёл(ла) обе станции исследования</span></div><button class="btn secondary" data-tab="experienceSelect">Вернуться к карте ↗</button></div>
 <div class="lab-feedback" id="secondFeedback" aria-live="polite"></div>
 <div class="lab-warning">⚠️ Хлопок и вспышка представлены только анимацией и синтезированным звуком на экране. Это не инструкция к проведению реального опыта.</div>
 </div>
@@ -343,7 +388,7 @@ body{background:radial-gradient(ellipse at 12% 8%,#f7e8df 0,transparent 38%),rad
 <div class="toast" id="toast">Отличная работа!</div>
 <script>
 const tabs=[...document.querySelectorAll('[data-tab]')],sections=[...document.querySelectorAll('.section')];
-function openTab(id){sections.forEach(s=>{const selected=s.id===id;s.classList.toggle('active',selected);s.hidden=!selected});tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+function openTab(id){sections.forEach(s=>{const selected=s.id===id;s.classList.toggle('active',selected);s.hidden=!selected});tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));const fill=document.querySelector('.route-line-fill');if(fill)fill.style.width=id==='experienceSelect'?'50%':id==='lab'?'50%':'100%';window.scrollTo({top:0,behavior:'smooth'})}
 tabs.forEach(b=>b.addEventListener('click',()=>openTab(b.dataset.tab)));
 let points=0;const pointsPill=document.getElementById('pointsPill');function addPoints(n){points+=n;pointsPill.textContent='✦ '+points+' баллов';}
 // Удалён устаревший обработчик прежней модели: в новой лаборатории этих элементов больше нет.
