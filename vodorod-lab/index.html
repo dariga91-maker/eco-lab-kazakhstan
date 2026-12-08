@@ -80,6 +80,7 @@ body{background:radial-gradient(ellipse at 75% 0%,#d2edff 0,transparent 42%),lin
 .atom-facts span{display:block;color:#5a7e98;font-size:12px;line-height:1.4}
 .atom-note{margin:12px 0 0;color:#6486a0;font-size:11px}
 @media(max-width:760px){.atom-layout{grid-template-columns:1fr}.atom-facts{grid-template-columns:1fr 1fr}.atom-panel{padding:15px}}
+.nav{display:flex!important;gap:10px;justify-content:center;margin:0 0 22px;padding:10px;border:1px solid #c6e0f2;border-radius:16px;background:#f4faff}.nav button:not([data-tab="lab"]):not([data-tab="quiz"]){display:none!important}.nav button{border:1px solid #b9d9ee;background:#e6f4ff;color:#245d83;border-radius:11px;padding:12px 22px;font-weight:800}.nav button.active{background:linear-gradient(120deg,#65b9eb,#278acb);color:white}.virtual-match{position:absolute;z-index:5;left:12%;top:57%;width:92px;height:48px;border:0;background:transparent;cursor:grab;touch-action:none;transform:rotate(-24deg);filter:drop-shadow(0 3px 3px #27506a55)}.match-stick{position:absolute;left:9px;top:22px;width:75px;height:8px;border-radius:5px;background:linear-gradient(#e8c18c,#a96b32);border:1px solid #98602e}.match-stick:before{content:"";position:absolute;left:0;top:-2px;width:13px;height:12px;border-radius:50%;background:#7a3c29}.match-flame{position:absolute;left:-2px;top:0;width:20px;height:25px;border-radius:75% 15% 65% 55%;background:radial-gradient(ellipse at 55% 70%,#fff5a3 0 18%,#ffb52e 38%,#ff6a36 68%,transparent 72%);transform:rotate(12deg);filter:drop-shadow(0 0 7px #ff9b38);animation:flame-flicker .35s infinite alternate}@keyframes flame-flicker{to{transform:rotate(-9deg) scale(.88);filter:drop-shadow(0 0 11px #ffb13b)}}.match-hint{position:absolute;left:12px;bottom:8px;padding:7px 10px;border-radius:9px;background:#ffffffdd;color:#285f82;font-size:11px;font-weight:700;pointer-events:none}.virtual-match.pop{animation:match-pop .35s ease-out}@keyframes match-pop{0%{transform:rotate(-24deg) scale(1)}35%{transform:rotate(-24deg) scale(1.35)}100%{transform:rotate(-24deg) scale(.7);opacity:.45}}.lab-stage{position:relative}@media(max-width:760px){.nav{display:flex!important}.nav button{flex:1;padding:11px 8px}.match-hint{font-size:10px;max-width:75%}.virtual-match{left:5%;top:62%}}
 </style>
 </head>
 <body>
@@ -177,6 +178,8 @@ body{background:radial-gradient(ellipse at 75% 0%,#d2edff 0,transparent 42%),lin
 <text x="555" y="255" fill="#c4e9f2" font-size="13" text-anchor="middle">Сбор газа над водой</text>
 </svg>
 <div class="lab-bubbles"><i style="--x:-18px;--delay:0s"></i><i style="--x:2px;--delay:.5s"></i><i style="--x:22px;--delay:1s"></i><i style="--x:10px;--delay:1.5s"></i></div>
+<button class="virtual-match" id="virtualMatch" type="button" aria-label="Перетащи виртуальную горящую спичку к пробирке"><span class="match-stick"></span><span class="match-flame"></span></button>
+<div class="match-hint" id="matchHint">Перетащи горящую спичку к пробирке с водородом</div>
 </div>
 
 <p id="labStageCaption">Виртуальный аппарат готов. Рассмотри путь газа: колба → газоотводная трубка → перевёрнутая пробирка над водой.</p>
@@ -189,7 +192,7 @@ body{background:radial-gradient(ellipse at 75% 0%,#d2edff 0,transparent 42%),lin
 <div class="lab-step" id="labStep1"><span class="num">1</span><div><b>Подготовь виртуальную установку</b><small>Рассмотри реакционную колбу, пробку с газоотводной трубкой, сосуд с водой и перевёрнутую пробирку для сбора газа.</small></div></div>
 <div class="lab-step" id="labStep2"><span class="num">2</span><div><b>Запусти модель реакции</b><small>Наблюдай, как пузырьки газа проходят по трубке и накапливаются в пробирке, вытесняя из неё воду.</small></div></div>
 <div class="lab-step" id="labStep3"><span class="num">3</span><div><b>Проведи виртуальную качественную пробу</b><small>Запусти звуковую симуляцию характерного хлопка и прочитай вывод.</small></div></div>
-<div class="lab-actions"><button class="btn" id="labPrepare">1 · Подготовить</button><button class="btn" id="labReact" disabled>2 · Начать реакцию</button><button class="btn" id="labTest" disabled>3 · Проверить газ</button></div>
+<div class="lab-actions"><button class="btn" id="labPrepare">1 · Подготовить</button><button class="btn" id="labReact" disabled>2 · Начать реакцию</button><button class="btn" id="labTest" disabled>3 · Проверить газ (спичка)</button></div>
 <div class="lab-warning">⚠️ Звук хлопка здесь — только цифровая имитация качественной пробы. Вся установка работает только как цифровая модель. В реальной лаборатории водород и его смеси с воздухом пожаро- и взрывоопасны; практические демонстрации выполняет только учитель по правилам безопасности.</div>
 </div>
 </div>
@@ -264,12 +267,19 @@ document.getElementById('labReact').addEventListener('click',()=>{
  showLabMessage('Наблюдение: в модели выделяются пузырьки газа, которые поступают в перевёрнутую пробирку и вытесняют из неё воду. Запиши способ сбора водорода.');
  addPoints(5);
 });
-document.getElementById('labTest').addEventListener('click',()=>{
+function triggerLabTest(){
  if(!labReacted||labTested)return;labTested=true;markLabStep(3);playVirtualPop();
- document.getElementById('labStageCaption').textContent='Воспроизведён цифровой звуковой сигнал качественной пробы.';
- showLabMessage('ХЛОПОК! Это звуковая имитация качественной пробы на водород. Вывод: характерный хлопок при проверке небольшого количества газа считается признаком водорода. В этой лаборатории звук создан программно — никакого воспламенения не происходит.');
+ document.getElementById('virtualMatch').classList.add('pop');
+ document.getElementById('labStageCaption').textContent='Виртуальная спичка коснулась условной зоны проверки: воспроизведён цифровой звуковой эффект.';
+ showLabMessage('ХЛОПОК! Это только программная имитация качественной пробы. В виртуальной модели огонь и звук нарисованы и синтезированы компьютером; реального воспламенения нет.');
+ document.getElementById('matchHint').textContent='Проверка завершена · цифровой эффект';
  addPoints(10);document.getElementById('labTest').disabled=true;
-});
+}
+document.getElementById('labTest').addEventListener('click',triggerLabTest);
+const virtualMatch=document.getElementById('virtualMatch');let matchDrag=false;
+virtualMatch.addEventListener('pointerdown',e=>{if(!labReacted||labTested)return;matchDrag=true;virtualMatch.setPointerCapture(e.pointerId);});
+virtualMatch.addEventListener('pointermove',e=>{if(!matchDrag)return;const rect=labStage.getBoundingClientRect();const x=e.clientX-rect.left,y=e.clientY-rect.top;virtualMatch.style.left=Math.max(0,Math.min(rect.width-80,x-12))+'px';virtualMatch.style.top=Math.max(0,Math.min(rect.height-45,y-20))+'px';});
+virtualMatch.addEventListener('pointerup',()=>{if(!matchDrag)return;matchDrag=false;const rect=labStage.getBoundingClientRect();const mx=parseFloat(virtualMatch.style.left||'0')+20,my=parseFloat(virtualMatch.style.top||'0')+12,tx=rect.width*(528/700),ty=rect.height*(90/260);if(Math.hypot(mx-tx,my-ty)<Math.max(55,rect.width*.12))triggerLabTest();});
 document.getElementById('labSoundTest').addEventListener('click',()=>{playVirtualPop();showLabMessage('Проверка аудио: воспроизведён синтезированный звук хлопка. Это только звуковой эффект интерфейса.')});
 document.getElementById('labReset').addEventListener('click',()=>{
  labPrepared=false;labReacted=false;labTested=false;labStage.classList.remove('gas');
