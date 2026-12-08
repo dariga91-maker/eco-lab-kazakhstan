@@ -137,6 +137,44 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;back
 .back-link:hover{background:rgba(30,105,132,.7);transform:translateX(-2px)}
 @media(max-width:700px){.experience-grid{grid-template-columns:1fr;gap:13px}.experience-card{min-height:235px;padding:22px}.experience-icon{margin:16px 0 13px}}
 
+
+/* === Тёплая нюдовая тема и изоляция экранов === */
+:root{--bg:#f5eee9;--panel:#fffaf6;--panel2:#f1e5dd;--line:#e4cfc3;--cyan:#b77c70;--blue:#9b7b83;--gold:#bd9272;--text:#55443f;--muted:#89766e;--green:#7c9a83;--red:#bd8178;--shadow:0 16px 38px rgba(111,78,65,.10)}
+body{background:radial-gradient(ellipse at 12% 8%,#f7e8df 0,transparent 38%),radial-gradient(ellipse at 88% 20%,#eee2df 0,transparent 35%),linear-gradient(145deg,#fbf7f3,#f3e9e2 65%,#eee2db);color:#55443f}
+.hero,#experienceSelect{display:block!important}
+.hero{grid-template-columns:1.1fr .9fr;gap:26px;padding:20px 0 25px}
+.hero h1 span{background:linear-gradient(90deg,#b77c70,#9b7b83);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.hero p{color:#806e66}
+.hero-visual.atom-hero{min-height:260px;border:1px solid #e2c9bd;border-radius:26px;background:radial-gradient(circle at 50% 48%,#f4dfd5,transparent 52%),linear-gradient(145deg,#fffaf6,#eee0d8);box-shadow:0 15px 38px rgba(111,78,65,.10)}
+.atom-hero svg{width:min(100%,360px);height:auto;overflow:visible}
+.atom-electron-orbit{transform-origin:180px 130px;animation:atomOrbit 4.5s linear infinite}
+@keyframes atomOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.atom-hero .visual-caption{color:#9b7b73}
+.experience-card{background:linear-gradient(145deg,#fffaf6,#f1e5dd);border-color:#e2cfc5;color:#594741;box-shadow:0 12px 30px rgba(111,78,65,.09)}
+.experience-card:hover{border-color:#c99d90;box-shadow:0 18px 38px rgba(150,105,91,.15)}
+.experience-number{color:#ad786d}.experience-icon{background:linear-gradient(145deg,#e7c9bd,#c99c91);color:#fffaf6;box-shadow:0 0 22px #c99c9133}
+.experience-desc{color:#89766e}.experience-action{color:#a8756b}
+.section:not(.active){display:none!important}
+.section.active{display:block!important}
+.card,.lab-screen,.quizbox,.simulator,.atom-panel{background:linear-gradient(145deg,#fffaf6,#f3e9e2);border-color:#e4d1c7;box-shadow:0 12px 30px rgba(111,78,65,.08)}
+.lab-screen h3,.card h3,.section h2{color:#5d4942}
+.lab-screen p,.card p,.intro{color:#837067}
+.lab-stage,.apparatus{background:radial-gradient(circle at 50% 45%,#ead8d0,#f7efea 72%)}
+.lab-step{background:#fffaf6;border-color:#e5d3ca;color:#5d4942}
+.lab-step small{color:#89766e}.lab-step .num{background:#f0dfd7;color:#a8756b}
+.lab-step.done{border-color:#b8cdbb;background:#edf3ec}
+.btn{background:linear-gradient(120deg,#c99a8d,#a97878);color:#fffaf6;box-shadow:0 6px 18px #a9787825}
+.btn.secondary{background:#f2e5de;color:#765c55;border-color:#dfc9bf}
+.lab-feedback{background:#edf3ec;border-color:#c5d5c5;color:#536e57}
+.lab-warning{background:#f7eee0;border-color:#e5d0ae;color:#82694d}
+.equation{background:#f4e9e3;border-color:#e3d0c6;color:#5d4942}
+.equation span{color:#a8756b}
+.back-link{background:#f2e5de;color:#956b63;border-color:#dfc9bf}
+.footer{border-top-color:#e4d1c7;color:#9a877f}
+.kicker,.eyebrow{color:#a8756b;text-shadow:none}
+.pill,.stat,.score{background:#fffaf6;border-color:#e4d1c7;color:#806e66}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-visual.atom-hero{min-height:210px}}
+@media(prefers-reduced-motion:reduce){.atom-electron-orbit{animation:none}}
 </style>
 </head>
 <body>
@@ -147,7 +185,16 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;back
 </header>
 <section class="hero">
 <div><div class="eyebrow">ВИРТУАЛЬНОЕ ИССЛЕДОВАНИЕ · МОДУЛЬ 01</div><h1>Водород:<br><span>маленький атом</span><br>большие возможности</h1><p>Исследуй свойства самого лёгкого химического элемента, наблюдай виртуальные эксперименты и узнай, почему водород важен для современной энергетики.</p></div>
-<div class="hero-visual"><div class="orbit"></div><div class="orb">H₂</div><div class="visual-caption">HYDROGEN · ELEMENT 01</div></div>
+<div class="hero-visual atom-hero" role="img" aria-label="Анимированная модель атома водорода: протон в центре и электрон движется по орбите">
+<svg viewBox="0 0 360 280" aria-hidden="true">
+ <defs><radialGradient id="nucleusGlow"><stop stop-color="#f4c9b8"/><stop offset="1" stop-color="#d58f7e"/></radialGradient><filter id="atomGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+ <ellipse cx="180" cy="130" rx="122" ry="72" transform="rotate(-28 180 130)" fill="none" stroke="#c99b91" stroke-width="2.5" stroke-dasharray="5 7" opacity=".8"/>
+ <ellipse cx="180" cy="130" rx="122" ry="72" transform="rotate(28 180 130)" fill="none" stroke="#d8b5a8" stroke-width="2" opacity=".75"/>
+ <circle cx="180" cy="130" r="29" fill="url(#nucleusGlow)" filter="url(#atomGlow)"/>
+ <text x="180" y="137" text-anchor="middle" font-size="21" font-weight="900" fill="#fffaf6">p⁺</text>
+ <g class="atom-electron-orbit"><circle cx="302" cy="130" r="10" fill="#8bacc0" stroke="#fff" stroke-width="3" filter="url(#atomGlow)"/></g>
+</svg>
+<div class="visual-caption">АТОМ ВОДОРОДА · 1 ПРОТОН · 1 ЭЛЕКТРОН</div></div>
 </section>
 <div class="stats"><div class="stat"><b>№ 1</b><span>Порядковый номер</span></div><div class="stat"><b>H₂</b><span>Формула простого вещества</span></div><div class="stat"><b>5</b><span>Исследовательских станций</span></div></div>
 <nav class="nav experience-picker" aria-label="Выбор опыта"></nav>
@@ -185,30 +232,6 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;back
 <div class="section-head"><div><div class="kicker">ШАГ 01 · ВИРТУАЛЬНАЯ ЛАБОРАТОРИЯ</div><h2>Получение водорода</h2></div></div>
 <p class="intro">Ты — исследователь виртуальной лаборатории. Изучи аппарат: в реакционной колбе моделируется взаимодействие цинка с разбавленной соляной кислотой, а выделяющийся водород поступает по газоотводной трубке в перевёрнутую пробирку и собирается вытеснением воды.</p>
 
-<div class="atom-panel">
-  <div class="kicker">СТРОЕНИЕ АТОМА</div>
-  <h3>Атом водорода — самый простой</h3>
-  <div class="atom-layout">
-    <div class="atom-visual" role="img" aria-label="Модель атома водорода: одно протонное ядро и один электрон на первой оболочке">
-      <svg viewBox="0 0 320 230" aria-hidden="true">
-        <ellipse cx="160" cy="115" rx="112" ry="72" fill="none" stroke="#6bb9ed" stroke-width="3" stroke-dasharray="5 5"/>
-        <ellipse cx="160" cy="115" rx="112" ry="72" fill="none" stroke="#a8d9f7" stroke-width="1.5" transform="rotate(-28 160 115)"/>
-        <circle cx="160" cy="115" r="25" fill="#d7efff" stroke="#3289c7" stroke-width="3"/>
-        <text x="160" y="122" text-anchor="middle" font-size="22" font-weight="900" fill="#14527e">p⁺</text>
-        <circle cx="272" cy="115" r="10" fill="#168bd2" stroke="#e8f7ff" stroke-width="4"/>
-        <path d="M275 102 L292 82" stroke="#397fae" stroke-width="1.5"/>
-        <text x="295" y="78" fill="#245d86" font-size="12" font-weight="700">e⁻</text>
-      </svg>
-    </div>
-    <div class="atom-facts">
-      <div><b>1 протон</b><span>в ядре атома</span></div>
-      <div><b>1 электрон</b><span>на первой электронной оболочке</span></div>
-      <div><b>0 нейтронов</b><span>в наиболее распространённом изотопе — протии</span></div>
-      <div><b>Заряд атома — 0</b><span>положительный и отрицательный заряды уравновешены</span></div>
-    </div>
-  </div>
-  <p class="atom-note">Схема условная и не передаёт реальные размеры частиц и расстояния между ними.</p>
-</div>
 <div class="lab-workbench">
 <div class="lab-screen">
 <div class="kicker">ВИРТУАЛЬНАЯ УСТАНОВКА</div>
@@ -320,7 +343,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;back
 <div class="toast" id="toast">Отличная работа!</div>
 <script>
 const tabs=[...document.querySelectorAll('[data-tab]')],sections=[...document.querySelectorAll('.section')];
-function openTab(id){tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));sections.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'})}
+function openTab(id){sections.forEach(s=>{const selected=s.id===id;s.classList.toggle('active',selected);s.hidden=!selected});tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
 tabs.forEach(b=>b.addEventListener('click',()=>openTab(b.dataset.tab)));
 let points=0;const pointsPill=document.getElementById('pointsPill');function addPoints(n){points+=n;pointsPill.textContent='✦ '+points+' баллов';}
 // Удалён устаревший обработчик прежней модели: в новой лаборатории этих элементов больше нет.
