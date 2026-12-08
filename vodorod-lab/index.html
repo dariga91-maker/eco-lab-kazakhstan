@@ -352,6 +352,15 @@ section.section{display:none!important}section.section.active{display:block!impo
 #experienceSelect~.footer{display:none!important}
 @media(max-width:700px){#experienceSelect .experience-grid{grid-template-columns:1fr}#experienceSelect .experience-card{min-height:210px;padding:22px}}
 
+
+/* Гарантированно показываем только один экран; главный экран — только две кнопки */
+#experienceSelect{display:block!important}
+#experienceSelect~section.section{display:none!important}
+#experienceSelect~.footer{display:none!important}
+.hero,.stats,.nav{display:none!important}
+section.section[hidden]{display:none!important}
+#experienceSelect .experience-grid{margin-bottom:0!important}
+
 </style>
 </head>
 <body>
@@ -393,15 +402,7 @@ section.section{display:none!important}section.section.active{display:block!impo
   </button>
  </div>
 </section>
-<section class="section active" id="experienceSelect">
- <div class="route-heading"><div><div class="kicker">H₂ LAB · МАРШРУТ ИССЛЕДОВАТЕЛЯ</div><h2>Путь исследования</h2><p>Пройди две станции последовательно: от получения водорода к изучению его свойства.</p></div><div class="route-total">2 ЭТАПА</div></div>
- <div class="route-line"><span class="route-line-fill"></span></div>
- <p class="intro">Выбери первую станцию. После её завершения можно перейти ко второму этапу — как в интерактивной карте ECO LAB 11.</p>
- <div class="experience-grid">
-  <button class="experience-card" data-tab="lab"><span class="experience-number">ШАГ 01</span><span class="experience-icon">⚗</span><strong>Получение водорода</strong><span class="experience-desc">Виртуальная установка · реакционная колба · сбор газа над водой</span><span class="experience-action">Открыть опыт <b>→</b></span></button>
-  <button class="experience-card" data-tab="experiment2"><span class="experience-number">ШАГ 02</span><span class="experience-icon">H₂</span><strong>Свойства водорода</strong><span class="experience-desc">Отдельная пробирка с газом · виртуальная качественная проба</span><span class="experience-action">Открыть опыт <b>→</b></span></button>
- </div>
-</section>
+
 <section class="section" id="lab">
 <button class="back-link" data-tab="experienceSelect">← К выбору опытов</button>
 <div class="section-head"><div><div class="kicker">ШАГ 01 · ВИРТУАЛЬНАЯ ЛАБОРАТОРИЯ</div><h2>Получение водорода</h2></div></div>
@@ -517,9 +518,20 @@ section.section{display:none!important}section.section.active{display:block!impo
 </div>
 <div class="toast" id="toast">Отличная работа!</div>
 <script>
-const tabs=[...document.querySelectorAll('[data-tab]')],sections=[...document.querySelectorAll('.section')];
-function openTab(id){sections.forEach(s=>{const selected=s.id===id;s.classList.toggle('active',selected);s.hidden=!selected});tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));const fill=document.querySelector('.route-progress-track i');if(fill)fill.style.width=id==='experienceSelect'?'0%':id==='lab'?'50%':'100%';const label=document.querySelector('.route-progress b');if(label)label.textContent=id==='experienceSelect'?'0 / 2':id==='lab'?'1 / 2':'2 / 2';window.scrollTo({top:0,behavior:'smooth'})}
-tabs.forEach(b=>b.addEventListener('click',()=>openTab(b.dataset.tab)));
+function openTab(id){
+ document.querySelectorAll('section.section').forEach(section=>{
+  const selected=section.id===id;
+  section.classList.toggle('active',selected);
+  section.hidden=!selected;
+ });
+ document.querySelectorAll('[data-tab]').forEach(button=>button.classList.toggle('active',button.dataset.tab===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-tab]');
+ if(button){event.preventDefault();openTab(button.dataset.tab);}
+});
+openTab('experienceSelect');
 let points=0;const pointsPill=document.getElementById('pointsPill');function addPoints(n){points+=n;pointsPill.textContent='✦ '+points+' баллов';}
 // Удалён устаревший обработчик прежней модели: в новой лаборатории этих элементов больше нет.
 // Student-led, non-hazardous virtual experiment sequence. The pop is a synthesized UI sound only.
