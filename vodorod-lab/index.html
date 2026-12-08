@@ -81,6 +81,45 @@ body{background:radial-gradient(ellipse at 75% 0%,#d2edff 0,transparent 42%),lin
 .atom-note{margin:12px 0 0;color:#6486a0;font-size:11px}
 @media(max-width:760px){.atom-layout{grid-template-columns:1fr}.atom-facts{grid-template-columns:1fr 1fr}.atom-panel{padding:15px}}
 .nav{display:flex!important;gap:10px;justify-content:center;margin:0 0 22px;padding:10px;border:1px solid #c6e0f2;border-radius:16px;background:#f4faff}.nav button:not([data-tab="lab"]):not([data-tab="experiment2"]):not([data-tab="quiz"]){display:none!important}.nav button{border:1px solid #b9d9ee;background:#e6f4ff;color:#245d83;border-radius:11px;padding:12px 22px;font-weight:800}.nav button.active{background:linear-gradient(120deg,#65b9eb,#278acb);color:white}.virtual-match{position:absolute;z-index:5;left:12%;top:57%;width:92px;height:48px;border:0;background:transparent;cursor:grab;touch-action:none;transform:rotate(-24deg);filter:drop-shadow(0 3px 3px #27506a55)}.match-stick{position:absolute;left:9px;top:22px;width:75px;height:8px;border-radius:5px;background:linear-gradient(#e8c18c,#a96b32);border:1px solid #98602e}.match-stick:before{content:"";position:absolute;left:0;top:-2px;width:13px;height:12px;border-radius:50%;background:#7a3c29}.match-flame{position:absolute;left:-2px;top:0;width:20px;height:25px;border-radius:75% 15% 65% 55%;background:radial-gradient(ellipse at 55% 70%,#fff5a3 0 18%,#ffb52e 38%,#ff6a36 68%,transparent 72%);transform:rotate(12deg);filter:drop-shadow(0 0 7px #ff9b38);animation:flame-flicker .35s infinite alternate}@keyframes flame-flicker{to{transform:rotate(-9deg) scale(.88);filter:drop-shadow(0 0 11px #ffb13b)}}.match-hint{position:absolute;left:12px;bottom:8px;padding:7px 10px;border-radius:9px;background:#ffffffdd;color:#285f82;font-size:11px;font-weight:700;pointer-events:none}.virtual-match.pop{animation:match-pop .35s ease-out}@keyframes match-pop{0%{transform:rotate(-24deg) scale(1)}35%{transform:rotate(-24deg) scale(1.35)}100%{transform:rotate(-24deg) scale(.7);opacity:.45}}.lab-stage{position:relative}.second-stage{overflow:hidden}.second-match{position:absolute;left:44%;top:8%;width:92px;height:48px;transform:rotate(75deg);filter:drop-shadow(0 3px 3px #27506a55)}.second-stage.tested .second-match{transform:translateY(30px) rotate(75deg) scale(1.18)}.second-stage.tested .match-flame{width:29px;height:39px;left:-7px;top:-10px;background:radial-gradient(ellipse at 55% 70%,#ffffff 0 15%,#fff7a1 25%,#ffd52e 45%,#ff7928 68%,#ff3b20 82%,transparent 85%);filter:drop-shadow(0 0 9px #ff9b38) drop-shadow(0 0 18px #ff7a22);animation:bright-flame .16s infinite alternate}@keyframes bright-flame{to{transform:rotate(-10deg) scale(1.18);filter:drop-shadow(0 0 15px #ffb13b) drop-shadow(0 0 26px #ff6b25)}}.second-stage.tested:after{content:"ХЛОПОК!";position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);font-weight:900;font-size:28px;color:#168bd2;text-shadow:0 2px 10px #fff;animation:appear .35s ease-out}.second-hint{left:12px;bottom:8px}.nav button{flex:1}@media(max-width:760px){.nav{display:flex!important;flex-wrap:wrap}.nav button{flex:1 1 30%;padding:11px 8px}.second-match{left:39%;top:5%}.match-hint{font-size:10px;max-width:75%}}
+
+/* === H2 LAB: immersive chemistry visual identity === */
+body{position:relative;isolation:isolate;background:
+ radial-gradient(ellipse at 12% 18%,rgba(53,190,224,.18),transparent 32%),
+ radial-gradient(ellipse at 88% 8%,rgba(82,135,255,.18),transparent 30%),
+ radial-gradient(ellipse at 78% 82%,rgba(47,212,190,.11),transparent 34%),
+ linear-gradient(135deg,#061522 0%,#0a2035 48%,#071827 100%)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.19;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='420' viewBox='0 0 460 420'%3E%3Cg fill='none' stroke='%2374d9ef' stroke-width='2' opacity='.8'%3E%3Cpath d='M70 32h36m-28 0v56L48 150q-8 16 10 22h62q18-6 10-22L102 88V32m-50 96h78'/%3E%3Cpath d='M330 42h30m-24 0v48l-24 66q-5 14 10 17h52q15-3 10-17l-24-66V42m-42 95h66'/%3E%3Cpath d='M208 230l26-15 26 15v30l-26 15-26-15zM80 300l22-13 22 13v26l-22 13-22-13zM350 290l22-13 22 13v26l-22 13-22-13z'/%3E%3Ccircle cx='220' cy='90' r='5'/%3E%3Ccircle cx='250' cy='110' r='3'/%3E%3Ccircle cx='180' cy='55' r='4'/%3E%3C/g%3E%3C/svg%3E");background-size:460px 420px}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 15%,rgba(107,220,255,.035) 50%,transparent 82%);mix-blend-mode:screen}
+.shell{position:relative}
+.top{border-bottom:1px solid rgba(141,224,255,.2);backdrop-filter:blur(12px)}
+.logo{box-shadow:0 0 0 5px rgba(82,221,235,.08),0 0 36px rgba(65,222,232,.55);border-radius:15px}
+.brand strong{text-shadow:0 0 22px rgba(77,225,229,.28)}
+.hero{padding-top:38px;padding-bottom:40px}
+.hero h1{ text-shadow:0 8px 36px rgba(0,0,0,.25)}
+.hero h1 span{background:linear-gradient(90deg,#65f2e7,#62baff 55%,#a6a8ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(71,218,231,.2))}
+.hero-visual{border:1px solid rgba(112,228,255,.42);background:radial-gradient(circle at 50% 48%,rgba(47,200,222,.3),transparent 43%),linear-gradient(145deg,rgba(23,77,103,.88),rgba(7,27,45,.94));box-shadow:0 20px 70px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12),0 0 45px rgba(36,184,218,.12)}
+.orb{box-shadow:0 0 28px #3ce9e988,0 0 90px #3ce9e955,inset -15px -18px 35px #00354d88;animation:orb-breathe 4s ease-in-out infinite}
+@keyframes orb-breathe{50%{transform:scale(1.045);box-shadow:0 0 42px #3ce9e9aa,0 0 110px #3ce9e966,inset -15px -18px 35px #00354d88}}
+.stats .stat{background:linear-gradient(145deg,rgba(17,54,77,.9),rgba(9,32,51,.88));border-color:rgba(106,202,232,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 28px rgba(0,0,0,.14);backdrop-filter:blur(12px)}
+.stats .stat b{text-shadow:0 0 18px rgba(77,225,229,.38)}
+.nav{background:rgba(7,30,48,.78)!important;border-color:rgba(112,208,239,.32)!important;box-shadow:0 14px 38px rgba(0,0,0,.18);backdrop-filter:blur(16px)}
+.nav button{background:rgba(23,69,95,.56)!important;border-color:rgba(111,198,230,.25)!important;color:#c4e5f3!important;transition:transform .22s,box-shadow .22s,background .22s}
+.nav button:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(42,183,221,.16)}
+.nav button.active{background:linear-gradient(115deg,#31c9c6,#258bd5)!important;color:#041d2e!important;box-shadow:0 7px 24px rgba(35,196,213,.32),inset 0 1px 0 rgba(255,255,255,.4)}
+.card,.atom-panel,.simulator,.quizbox,.lab-screen{box-shadow:0 18px 44px rgba(2,15,28,.18),inset 0 1px 0 rgba(255,255,255,.62)}
+.card{transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:#7bc9eb;box-shadow:0 22px 48px rgba(21,112,163,.16)}
+.atom-panel{background:linear-gradient(145deg,rgba(250,253,255,.97),rgba(222,242,255,.96));border-color:rgba(101,181,225,.55)}
+.lab-screen{border-radius:22px}
+.btn{transition:transform .2s,filter .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);filter:saturate(1.14);box-shadow:0 12px 30px rgba(33,184,189,.34)}
+.btn:active{transform:translateY(0) scale(.985)}
+.kicker,.eyebrow{ text-shadow:0 0 18px rgba(77,225,229,.25)}
+.section-head h2{letter-spacing:-.04em}
+.footer{border-top-color:rgba(141,224,255,.2)}
+@media(max-width:760px){.hero{padding-top:24px}.hero-visual{min-height:210px}.stats{gap:8px}.stats .stat{padding:12px 10px}.stats .stat b{font-size:18px}.stats .stat span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.orb{animation:none}.card,.btn,.nav button{transition:none}}
+
 </style>
 </head>
 <body>
