@@ -285,6 +285,55 @@ body{
 .nav button{background:#e5f3f6!important;border-color:#b8dce5!important;color:#397f8c!important}
 .nav button.active{background:linear-gradient(115deg,#48b8bd,#398fc2)!important;color:#fff!important}
 
+
+/* Interactive Kazakhstan-style route map */
+.experience-picker{display:none!important}
+#experienceSelect{display:block!important}
+.lab-map-card{border:1px solid #b8e1e5;border-radius:26px;overflow:hidden;background:linear-gradient(145deg,#f8ffff,#e5f5f5);box-shadow:0 18px 45px rgba(36,125,139,.12)}
+.lab-map-sky{height:440px;position:relative;overflow:hidden;background:linear-gradient(180deg,#c9f0f7 0%,#e8faf8 55%,#d8f0e6 100%);isolation:isolate}
+.lab-map-sky:after{content:"";position:absolute;inset:auto -5% -65px;height:180px;background:linear-gradient(180deg,#9bd5bd00,#8ac9ad66);border-radius:50%;z-index:-1}
+.kaz-map{position:absolute;width:min(94%,850px);height:100%;left:50%;top:0;transform:translateX(-50%);filter:drop-shadow(0 8px 12px #398a8722)}
+.map-cloud{position:absolute;width:150px;height:35px;background:#fff9;border-radius:50px;filter:blur(7px);animation:cloudDrift 17s ease-in-out infinite alternate}
+.cloud-a{left:5%;top:54px}.cloud-b{right:6%;top:95px;transform:scale(.7);animation-duration:23s}
+@keyframes cloudDrift{to{translate:30px 5px;opacity:.5}}
+.map-leaf{position:absolute;color:#4aa98d;font-size:32px;opacity:.5;animation:leafFloat 5s ease-in-out infinite}
+.leaf-a{left:7%;bottom:70px}.leaf-b{right:8%;top:35px;animation-delay:-2s}
+@keyframes leafFloat{50%{transform:translateY(-12px) rotate(12deg)}}
+.map-station{position:absolute;z-index:4;display:flex;align-items:center;gap:11px;border:0;background:transparent;padding:0;text-align:left;color:#244f5b;filter:drop-shadow(0 5px 8px #276d7633);transition:transform .25s}
+.map-station:hover{transform:translateY(-5px) scale(1.035)}
+.pin-number{width:56px;height:56px;flex:0 0 56px;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);display:grid;place-items:center;background:linear-gradient(145deg,#fff,#b8eff0);border:4px solid #159eaa;color:#167e8c;font-weight:950;font-size:17px;box-shadow:0 7px 18px #168b9a44}
+.pin-number::first-letter{transform:rotate(45deg)}
+.station-two .pin-number{background:linear-gradient(145deg,#fff,#c8e5fb);border-color:#398fc2;color:#2879a9}
+.station-label{display:block;background:#ffffffed;border:1px solid #b8e1e5;border-radius:14px;padding:10px 14px;min-width:190px;box-shadow:0 6px 18px #397e8420}
+.station-label b{display:block;font-size:14px;color:#244f5b}.station-label small{display:block;margin-top:3px;font-size:11px;color:#648b96}
+.station-one{left:13%;top:24%}.station-two{right:10%;bottom:22%}
+.pin-pulse{position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:50%;background:#159eaa44;animation:pinPulse 2.2s ease-out infinite;pointer-events:none}
+.station-two .pin-pulse{background:#398fc244}
+@keyframes pinPulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.5);opacity:0}}
+.map-route{position:absolute;left:32%;top:40%;width:37%;height:27%;border-bottom:4px dashed #fff;border-right:4px dashed #fff;border-radius:0 0 60% 0;transform:rotate(-12deg);opacity:.9;pointer-events:none}
+.map-route span{position:absolute;right:0;bottom:-7px;width:10px;height:10px;border-radius:50%;background:#fff}
+.map-caption{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);padding:8px 15px;border-radius:99px;background:#ffffffd9;border:1px solid #c6e6e4;color:#397b82;font-size:11px;font-weight:800;white-space:nowrap}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#20b48b;margin-right:7px;box-shadow:0 0 0 4px #20b48b22}
+.map-legend{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:15px 19px;color:#648b96;font-size:12px}
+.map-legend span{display:flex;align-items:center;gap:7px}.legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}.legend-dot.first{background:#159eaa}.legend-dot.second{background:#398fc2}.map-hint{margin-left:auto!important}
+.route-progress{display:flex;align-items:center;gap:13px;margin:18px 2px 0;color:#648b96;font-size:12px}.route-progress-track{height:8px;flex:1;background:#d9edef;border-radius:99px;overflow:hidden}.route-progress-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#48b8bd,#398fc2);transition:width .45s}
+#lab .route-next,#experiment2 .route-next{display:none!important}
+section.section{display:none!important}section.section.active{display:block!important}
+#lab,#experiment2{animation:stationEnter .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes stationEnter{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
+.lab-stage{background:radial-gradient(ellipse at 50% 70%,#d7f3f3,#edf9fb 65%,#e0f1f5)!important;border:1px solid #b8e1e5!important;border-radius:24px!important;box-shadow:inset 0 0 45px #fff9,0 12px 30px #398b9915;position:relative;overflow:hidden}
+.lab-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#ffffff80,transparent 35%,#ffffff20 65%,transparent);pointer-events:none}
+.lab-stage svg{filter:drop-shadow(0 8px 10px #357d8b22)}
+.lab-stage svg path[stroke="#bcefff"]{filter:drop-shadow(0 0 4px #fff)}
+.gas-bubbles circle{animation:gasRise 2.6s ease-in infinite;transform-box:fill-box;transform-origin:center}
+.gas-bubbles circle:nth-child(2){animation-delay:.4s}.gas-bubbles circle:nth-child(3){animation-delay:.9s}.gas-bubbles circle:nth-child(4){animation-delay:1.3s}
+@keyframes gasRise{0%{transform:translateY(10px);opacity:.25}55%{opacity:1}100%{transform:translateY(-18px);opacity:.1}}
+.second-stage{background:radial-gradient(ellipse at 50% 80%,#d2eef1,#f4fbfc 72%)!important}
+.second-stage svg{filter:drop-shadow(0 10px 12px #398b9928)}
+#lab .lab-screen,#experiment2 .lab-screen{background:linear-gradient(145deg,#fbffff,#eaf7f9)!important;border-color:#b8e1e5!important}
+#lab .lab-screen h3,#experiment2 .lab-screen h3{color:#244f5b!important}
+@media(max-width:700px){.lab-map-sky{height:390px}.station-one{left:3%;top:18%}.station-two{right:2%;bottom:17%}.station-label{min-width:145px;padding:8px 10px}.station-label b{font-size:12px}.pin-number{width:48px;height:48px;flex-basis:48px}.map-route{display:none}.map-hint{margin-left:0!important}}
+
 </style>
 </head>
 <body>
@@ -307,7 +356,32 @@ body{
 <div class="visual-caption">АТОМ ВОДОРОДА · 1 ПРОТОН · 1 ЭЛЕКТРОН</div></div>
 </section>
 <div class="stats"><div class="stat"><b>№ 1</b><span>Порядковый номер</span></div><div class="stat"><b>H₂</b><span>Формула простого вещества</span></div><div class="stat"><b>5</b><span>Исследовательских станций</span></div></div>
-<nav class="nav experience-picker" aria-label="Переход к опытам"><button type="button" data-tab="lab">01 · Первый опыт</button><button type="button" data-tab="experiment2">02 · Второй опыт</button></nav>
+<section class="section active" id="experienceSelect">
+ <div class="route-heading"><div><div class="kicker">H₂ LAB · ИНТЕРАКТИВНАЯ КАРТА</div><h2>Карта исследований</h2><p>Выбери лабораторную станцию прямо на карте. Нажми на активный маркер, чтобы открыть опыт.</p></div><div class="route-total">2 ОПЫТА</div></div>
+ <div class="lab-map-card">
+  <div class="lab-map-sky"><span class="map-cloud cloud-a"></span><span class="map-cloud cloud-b"></span><span class="map-leaf leaf-a">✦</span><span class="map-leaf leaf-b">✧</span>
+   <svg class="kaz-map" viewBox="0 0 820 410" role="img" aria-label="Стилизованная карта Казахстана с двумя интерактивными лабораторными станциями">
+    <defs>
+     <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9f0d9"/><stop offset=".55" stop-color="#9dddbd"/><stop offset="1" stop-color="#7bc8b7"/></linearGradient>
+     <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#5caeaa"/></linearGradient>
+     <filter id="mapShadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#387d83" flood-opacity=".25"/></filter>
+     <radialGradient id="pinGlow"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path d="M91 122 L145 83 220 94 267 65 329 89 377 62 435 82 489 69 541 91 594 83 633 111 693 113 722 154 697 188 714 226 680 256 645 249 619 290 570 300 536 334 476 323 431 346 379 325 333 340 286 315 236 322 206 287 163 276 143 240 101 222 116 181Z" fill="url(#land)" stroke="url(#edge)" stroke-width="12" stroke-linejoin="round" filter="url(#mapShadow)"/>
+    <path d="M110 178 Q205 142 280 181 T445 172 T690 177 M205 287 Q282 245 362 268 T535 257 T672 232 M267 74 Q282 143 280 181 M435 82 Q422 136 445 172 M594 83 Q558 135 570 190" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="3" stroke-dasharray="7 7"/>
+    <path d="M80 360 Q230 325 360 354 T650 348 T820 360" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+    <text x="410" y="218" text-anchor="middle" font-size="34" font-weight="900" letter-spacing="7" fill="#347d78" opacity=".7">H₂ LAB</text>
+    <text x="410" y="247" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="3" fill="#397e7a" opacity=".8">ТЕРРИТОРИЯ ИССЛЕДОВАНИЙ</text>
+   </svg>
+   <button class="map-station station-one" type="button" data-tab="lab"><span class="pin-pulse"></span><span class="pin-number">01</span><span class="station-label"><b>Получение водорода</b><small>Сбор газа над водой</small></span></button>
+   <button class="map-station station-two" type="button" data-tab="experiment2"><span class="pin-pulse"></span><span class="pin-number">02</span><span class="station-label"><b>Свойства водорода</b><small>Исследование газа</small></span></button>
+   <div class="map-route"><span></span></div>
+   <div class="map-caption"><span class="live-dot"></span> Выбери точку маршрута</div>
+  </div>
+  <div class="map-legend"><span><i class="legend-dot first"></i> Станция 01</span><span><i class="legend-dot second"></i> Станция 02</span><span class="map-hint">Маркер откроет отдельный экран опыта</span></div>
+ </div>
+ <div class="route-progress"><span class="progress-label">Твой маршрут</span><div class="route-progress-track"><i class="route-line-fill"></i></div><b>0 / 2</b></div>
+</section>
 <section class="section active" id="experienceSelect">
  <div class="route-heading"><div><div class="kicker">H₂ LAB · МАРШРУТ ИССЛЕДОВАТЕЛЯ</div><h2>Путь исследования</h2><p>Пройди две станции последовательно: от получения водорода к изучению его свойства.</p></div><div class="route-total">2 ЭТАПА</div></div>
  <div class="route-line"><span class="route-line-fill"></span></div>
@@ -316,27 +390,6 @@ body{
   <button class="experience-card" data-tab="lab"><span class="experience-number">ШАГ 01</span><span class="experience-icon">⚗</span><strong>Получение водорода</strong><span class="experience-desc">Виртуальная установка · реакционная колба · сбор газа над водой</span><span class="experience-action">Открыть опыт <b>→</b></span></button>
   <button class="experience-card" data-tab="experiment2"><span class="experience-number">ШАГ 02</span><span class="experience-icon">H₂</span><strong>Свойства водорода</strong><span class="experience-desc">Отдельная пробирка с газом · виртуальная качественная проба</span><span class="experience-action">Открыть опыт <b>→</b></span></button>
  </div>
-</section>
-<section class="section" id="intro">
-<div class="section-head"><div><div class="kicker">СТАНЦИЯ 01</div><h2>Знакомство с водородом</h2></div></div>
-<p class="intro">Водород — первый элемент периодической системы. Его атом — самый простой по строению: в ядре один протон, вокруг ядра движется один электрон.</p>
-<div class="grid">
-<article class="card"><div class="icon">⚛</div><h3>Атом водорода</h3><p>Обозначение элемента — H. Порядковый номер — 1. В наиболее распространённом атоме ядро содержит один протон и не содержит нейтронов.</p></article>
-<article class="card"><div class="icon">H₂</div><h3>Молекула водорода</h3><p>Простое вещество водород состоит из двухатомных молекул H₂. Два атома соединены химической связью.</p></article>
-<article class="card"><div class="icon">✦</div><h3>Распространение</h3><p>Водород входит в состав воды и многих органических веществ. Во Вселенной это один из наиболее распространённых элементов.</p></article>
-</div>
-<div class="callout" style="margin-top:15px"><strong>Вопрос исследователя:</strong> почему формула простого вещества водорода — H₂, а не H? Подумай, как два атома могут объединяться в одну молекулу.</div>
-</section>
-<section class="section" id="properties">
-<div class="section-head"><div><div class="kicker">СТАНЦИЯ 02</div><h2>Физические свойства</h2></div></div>
-<p class="intro">Изучи карточки и отметь, какие свойства относятся к водороду при обычных условиях.</p>
-<div class="split">
-<div class="card">
-<div class="fact"><span>Агрегатное состояние</span><b>Газ</b></div><div class="fact"><span>Цвет</span><b>Бесцветный</b></div><div class="fact"><span>Запах</span><b>Без запаха</b></div><div class="fact"><span>Плотность</span><b>Очень малая</b></div><div class="fact"><span>Растворимость в воде</span><b>Плохо растворим</b></div><div class="fact"><span>Относительная молекулярная масса</span><b>Mr(H₂) = 2</b></div>
-</div>
-<div class="card"><div class="icon">↗</div><h3>Самый лёгкий газ</h3><p>Водород значительно легче воздуха. Поэтому его относительная плотность по воздуху очень мала.</p><div class="equation">D<sub>возд.</sub>(H₂) ≈ <span>0,07</span></div><p>Это приблизительное отношение молярной массы водорода к средней молярной массе воздуха.</p></div>
-</div>
-<div class="callout" style="margin-top:15px"><strong>Важно запомнить:</strong> водород бесцветен, не имеет запаха, плохо растворяется в воде и обладает очень малой плотностью. Сам по себе он не является источником кислорода и не поддерживает горение.</div>
 </section>
 <section class="section" id="lab">
 <button class="back-link" data-tab="experienceSelect">← К карте маршрута</button>
@@ -379,7 +432,7 @@ body{
 </div>
 
 <p id="labStageCaption">Виртуальный аппарат готов. Рассмотри путь газа: колба → газоотводная трубка → перевёрнутая пробирка над водой.</p>
-<div class="lab-actions"><button class="btn secondary" id="labReset">↺ Начать сначала</button><button class="btn secondary" id="labSoundTest">♫ Проверить звук</button></div><div class="route-next"><div><b>Станция 01 завершена?</b><span>Переходи к изучению свойств водорода</span></div><button class="btn" data-tab="experiment2">Следующая станция →</button></div>
+<div class="lab-actions"><button class="btn secondary" id="labReset">↺ Начать сначала</button><button class="btn secondary" id="labSoundTest">♫ Проверить звук</button></div>
 <div class="lab-feedback" id="labFeedback" aria-live="polite"></div>
 </div>
 <div class="lab-screen">
@@ -409,7 +462,7 @@ body{
 <div class="match-hint second-hint" id="secondHint">Спичка находится над пробиркой</div>
 </div>
 <p id="secondCaption">Пробирка отдельно от установки первого опыта. В ней условно показан собранный водород.</p>
-<div class="lab-actions"><button class="btn" id="secondTest">Провести виртуальную пробу</button><button class="btn secondary" id="secondReset">Повторить</button></div><div class="route-next"><div><b>Маршрут завершён!</b><span>Ты прошёл(ла) обе станции исследования</span></div><button class="btn secondary" data-tab="experienceSelect">Вернуться к карте ↗</button></div>
+<div class="lab-actions"><button class="btn" id="secondTest">Провести виртуальную пробу</button><button class="btn secondary" id="secondReset">Повторить</button></div>
 <div class="lab-feedback" id="secondFeedback" aria-live="polite"></div>
 <div class="lab-warning">⚠️ Хлопок и вспышка представлены только анимацией и синтезированным звуком на экране. Это не инструкция к проведению реального опыта.</div>
 </div>
@@ -454,7 +507,7 @@ body{
 <div class="toast" id="toast">Отличная работа!</div>
 <script>
 const tabs=[...document.querySelectorAll('[data-tab]')],sections=[...document.querySelectorAll('.section')];
-function openTab(id){sections.forEach(s=>{const selected=s.id===id;s.classList.toggle('active',selected);s.hidden=!selected});tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));const fill=document.querySelector('.route-line-fill');if(fill)fill.style.width=id==='experienceSelect'?'0%':id==='lab'?'50%':'100%';window.scrollTo({top:0,behavior:'smooth'})}
+function openTab(id){sections.forEach(s=>{const selected=s.id===id;s.classList.toggle('active',selected);s.hidden=!selected});tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));const fill=document.querySelector('.route-progress-track i');if(fill)fill.style.width=id==='experienceSelect'?'0%':id==='lab'?'50%':'100%';const label=document.querySelector('.route-progress b');if(label)label.textContent=id==='experienceSelect'?'0 / 2':id==='lab'?'1 / 2':'2 / 2';window.scrollTo({top:0,behavior:'smooth'})}
 tabs.forEach(b=>b.addEventListener('click',()=>openTab(b.dataset.tab)));
 let points=0;const pointsPill=document.getElementById('pointsPill');function addPoints(n){points+=n;pointsPill.textContent='✦ '+points+' баллов';}
 // Удалён устаревший обработчик прежней модели: в новой лаборатории этих элементов больше нет.
