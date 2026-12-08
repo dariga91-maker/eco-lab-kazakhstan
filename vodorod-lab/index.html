@@ -349,17 +349,40 @@ section.section{display:none!important}section.section.active{display:block!impo
 #experienceSelect .experience-desc{color:rgba(255,255,255,.88)}
 #experienceSelect .experience-action{color:#fff;padding-top:18px}
 #experienceSelect .experience-action b{font-size:25px}
-#experienceSelect~.footer{display:none!important}
 @media(max-width:700px){#experienceSelect .experience-grid{grid-template-columns:1fr}#experienceSelect .experience-card{min-height:210px;padding:22px}}
 
 
 /* Гарантированно показываем только один экран; главный экран — только две кнопки */
 section#experienceSelect{display:none!important}
 section#experienceSelect.active{display:block!important}
-#experienceSelect~.footer{display:none!important}
-.hero,.stats,.nav{display:none!important}
+.stats,.nav{display:none!important}
 section.section[hidden]{display:none!important}
 #experienceSelect .experience-grid{margin-bottom:0!important}
+
+
+/* Композиция главной страницы по образцу ECO LAB */
+.welcome-panel{display:flex!important;align-items:center;justify-content:space-between;gap:28px;min-height:230px;margin:24px 0 34px;padding:34px 42px;border:1px solid #d2eadb;border-radius:22px;background:linear-gradient(112deg,#e4f6e9 0%,#eaf8f2 55%,#f1f8d9 100%);box-shadow:0 12px 32px rgba(52,130,103,.08);overflow:hidden}
+.welcome-copy{position:relative;z-index:1;max-width:690px}
+.welcome-panel .eyebrow{color:#398d70;font-size:10px;letter-spacing:.18em;font-weight:900}
+.welcome-panel h1{margin:14px 0 12px;font-size:clamp(34px,4.5vw,52px);line-height:1.05;color:#174d3d;letter-spacing:-.035em}
+.welcome-panel h1 span{color:#24a56e}
+.welcome-panel p{max-width:620px;margin:0;color:#55776b;font-size:14px;line-height:1.65}
+.welcome-note{margin-top:22px;color:#6b907e;font-size:11px;font-weight:700}
+.welcome-art{position:relative;flex:0 0 190px;height:165px;display:grid;place-items:center}
+.flask-art{width:112px;height:112px;display:grid;place-items:center;border-radius:36px 36px 48px 48px;border:2px solid #7cc7a2;background:linear-gradient(145deg,#d9fff0,#9cddc1);color:#238c68;font-size:31px;font-weight:900;box-shadow:inset 0 0 24px #fff9,0 12px 25px #479d7925;transform:rotate(-8deg)}
+.bubble{position:absolute;border-radius:50%;background:#8dd7b3aa;animation:welcomeFloat 4s ease-in-out infinite}
+.bubble-a{width:19px;height:19px;top:13px;right:33px}.bubble-b{width:11px;height:11px;bottom:22px;left:17px;animation-delay:.8s}.bubble-c{width:9px;height:9px;top:35px;left:22px;animation-delay:1.5s}
+.spark{position:absolute;color:#8ccf9e;font-size:26px}.spark-a{right:2px;bottom:23px}.spark-b{left:3px;top:4px}
+@keyframes welcomeFloat{50%{transform:translateY(-9px)}}
+#experienceSelect .section-head{display:flex;align-items:end;justify-content:space-between;margin:0 0 17px}
+#experienceSelect .section-head .kicker{color:#45a77c}
+#experienceSelect .experience-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0}
+#experienceSelect .experience-card{min-height:205px;padding:28px;position:relative;justify-content:center;border:0;border-radius:19px}
+#experienceSelect .experience-icon{position:absolute;right:27px;top:26px;width:66px;height:66px;margin:0;border-radius:50%;font-size:28px}
+#experienceSelect .experience-card strong{max-width:72%;margin:10px 0 8px;font-size:24px}
+#experienceSelect .experience-desc{max-width:75%;font-size:12px}
+#experienceSelect .experience-action{padding-top:18px}
+@media(max-width:700px){.welcome-panel{min-height:0;padding:25px;gap:10px}.welcome-art{flex-basis:95px;height:120px}.flask-art{width:75px;height:75px;font-size:23px}.welcome-panel h1{font-size:34px}#experienceSelect .experience-grid{grid-template-columns:1fr}#experienceSelect .experience-card{min-height:190px;padding:22px}#experienceSelect .experience-icon{right:18px;top:20px;width:54px;height:54px}}
 
 </style>
 </head>
@@ -369,22 +392,18 @@ section.section[hidden]{display:none!important}
 <a class="brand" href="#" aria-label="H2 LAB"><span class="logo">H₂</span><span><strong>H₂ LAB</strong><small>ЛАБОРАТОРИЯ ИССЛЕДОВАТЕЛЯ</small></span></a>
 <div class="topright"><span class="pill">ХИМИЯ · 8 КЛАСС</span><span class="pill" id="pointsPill">✦ 0 баллов</span></div>
 </header>
-<section class="hero">
-<div><div class="eyebrow">ВИРТУАЛЬНОЕ ИССЛЕДОВАНИЕ · МОДУЛЬ 01</div><h1>Водород:<br><span>маленький атом</span><br>большие возможности</h1><p>Исследуй свойства самого лёгкого химического элемента, наблюдай виртуальные эксперименты и узнай, почему водород важен для современной энергетики.</p></div>
-<div class="hero-visual atom-hero" role="img" aria-label="Анимированная модель атома водорода: протон в центре и электрон движется по орбите">
-<svg viewBox="0 0 360 280" aria-hidden="true">
- <defs><radialGradient id="nucleusGlow"><stop stop-color="#f4c9b8"/><stop offset="1" stop-color="#d58f7e"/></radialGradient><filter id="atomGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
- <ellipse cx="180" cy="130" rx="122" ry="72" transform="rotate(-28 180 130)" fill="none" stroke="#c99b91" stroke-width="2.5" stroke-dasharray="5 7" opacity=".8"/>
- <ellipse cx="180" cy="130" rx="122" ry="72" transform="rotate(28 180 130)" fill="none" stroke="#d8b5a8" stroke-width="2" opacity=".75"/>
- <circle cx="180" cy="130" r="29" fill="url(#nucleusGlow)" filter="url(#atomGlow)"/>
- <text x="180" y="137" text-anchor="middle" font-size="21" font-weight="900" fill="#fffaf6">p⁺</text>
- <g class="atom-electron-orbit"><circle cx="302" cy="130" r="10" fill="#8bacc0" stroke="#fff" stroke-width="3" filter="url(#atomGlow)"/></g>
-</svg>
-<div class="visual-caption">АТОМ ВОДОРОДА · 1 ПРОТОН · 1 ЭЛЕКТРОН</div></div>
+<section class="hero welcome-panel">
+ <div class="welcome-copy">
+  <div class="eyebrow">ВИРТУАЛЬНАЯ ХИМИЧЕСКАЯ ЛАБОРАТОРИЯ</div>
+  <h1>Исследуй.<br><span>Изучай.</span> Открывай.</h1>
+  <p>Познакомься с водородом, изучи способы его получения и основные свойства в интерактивных виртуальных опытах.</p>
+  <div class="welcome-note">✦ Учебное моделирование · 2 опыта · химия, 8 класс</div>
+ </div>
+ <div class="welcome-art" aria-hidden="true"><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><span class="bubble bubble-c"></span><div class="flask-art">H₂</div><span class="spark spark-a">✦</span><span class="spark spark-b">✧</span></div>
 </section>
-<div class="stats"><div class="stat"><b>№ 1</b><span>Порядковый номер</span></div><div class="stat"><b>H₂</b><span>Формула простого вещества</span></div><div class="stat"><b>5</b><span>Исследовательских станций</span></div></div>
+
 <section class="section active" id="experienceSelect">
- <div class="section-head"><div><div class="kicker">H₂ LAB · ВЫБОР ИССЛЕДОВАНИЯ</div><h2>Выбери опыт</h2></div><div class="route-total">2 ОПЫТА</div></div>
+ <div class="section-head"><div><div class="kicker">ШАГ 01</div><h2>Выбери опыт</h2></div><div class="route-total">2 ОПЫТА</div></div>
  <div class="experience-grid">
   <button class="experience-card experience-card-one" data-tab="lab">
    <span class="experience-number">ОПЫТ 01</span>
