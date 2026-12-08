@@ -33,6 +33,15 @@
 .lab-warning{border:1px solid #a17b3d88;background:#3b301b66;color:#ffe7b1;border-radius:14px;padding:14px;margin-top:14px;font-size:12px;line-height:1.55}
 @media(max-width:760px){.lab-workbench{grid-template-columns:1fr}.lab-screen{min-height:auto}}
 
+
+/* Apparatus schematic for hydrogen collection over water */
+.apparatus-diagram{height:260px;padding:4px 8px}
+.apparatus-diagram svg{width:100%;height:100%;overflow:visible}
+.apparatus-diagram .gas-bubbles{opacity:0}
+.apparatus-diagram.gas .gas-bubbles{opacity:1;animation:gasPulse 1.5s ease-in-out infinite}
+@keyframes gasPulse{0%,100%{opacity:.25}50%{opacity:1}}
+.lab-equation{font-size:clamp(17px,2.3vw,23px);margin:12px 0 0;padding:13px}
+@media(max-width:760px){.apparatus-diagram{height:230px}.apparatus-diagram svg{min-width:520px}.apparatus-diagram{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -72,23 +81,53 @@
 </section>
 <section class="section" id="lab">
 <div class="section-head"><div><div class="kicker">СТАНЦИЯ 03 · ПРАКТИЧЕСКОЕ ИССЛЕДОВАНИЕ</div><h2>Получение и распознавание водорода</h2></div></div>
-<p class="intro">Ты — исследователь виртуальной лаборатории. Пройди этапы опыта самостоятельно: подготовь цифровую установку, запусти модель реакции, проследи за выделением газа и выполни виртуальную качественную пробу.</p>
+<p class="intro">Ты — исследователь виртуальной лаборатории. Изучи аппарат: в реакционной колбе моделируется взаимодействие цинка с разбавленной соляной кислотой, а выделяющийся водород поступает по газоотводной трубке в перевёрнутую пробирку и собирается вытеснением воды.</p>
 <div class="lab-workbench">
 <div class="lab-screen">
 <div class="kicker">ВИРТУАЛЬНАЯ УСТАНОВКА</div>
-<div class="lab-stage" id="labStage"><div class="lab-vessel"></div><div class="lab-bubbles"><i style="--x:-18px;--delay:0s"></i><i style="--x:2px;--delay:.5s"></i><i style="--x:22px;--delay:1s"></i><i style="--x:10px;--delay:1.5s"></i><i style="--x:-8px;--delay:2s"></i></div></div>
-<p id="labStageCaption">Установка готова к виртуальному исследованию. Выбери действие справа.</p>
+<div class="lab-stage apparatus-diagram" id="labStage">
+<svg viewBox="0 0 700 260" role="img" aria-label="Схема виртуальной установки: цинк и разбавленная соляная кислота в колбе, водород по газоотводной трубке поступает в перевёрнутую пробирку над водой">
+<defs><linearGradient id="glassFill" x2="0" y2="1"><stop stop-color="#b9f7ff" stop-opacity=".08"/><stop offset="1" stop-color="#58d9e9" stop-opacity=".32"/></linearGradient></defs>
+<!-- штатив и лапка -->
+<path d="M80 28 V232 M55 232 H125 M80 88 H160" stroke="#91b9cb" stroke-width="8" stroke-linecap="round" fill="none"/>
+<path d="M80 88 H160" stroke="#d4f7ff" stroke-width="3"/>
+<!-- колба -->
+<path d="M178 48 H235 V88 L278 190 Q286 211 263 216 H145 Q122 211 130 190 L173 88 V48" fill="url(#glassFill)" stroke="#b9f4ff" stroke-width="4"/>
+<path d="M172 49 H241" stroke="#d7fbff" stroke-width="6" stroke-linecap="round"/>
+<path d="M140 174 Q205 166 270 174 L278 195 Q284 211 260 214 H147 Q124 210 132 192Z" fill="#51c9d8" opacity=".22"/>
+<g fill="#c6d3d8" stroke="#718d9a" stroke-width="1.5"><ellipse cx="175" cy="196" rx="15" ry="7"/><ellipse cx="197" cy="201" rx="13" ry="7"/><ellipse cx="220" cy="194" rx="14" ry="8"/><ellipse cx="242" cy="202" rx="12" ry="6"/></g>
+<text x="205" y="145" fill="#e8fbff" font-size="17" font-weight="700" text-anchor="middle">Zn + HCl</text>
+<!-- пробка и газоотводная трубка -->
+<rect x="186" y="35" width="42" height="17" rx="5" fill="#314c60" stroke="#a9dce7" stroke-width="2"/>
+<path d="M207 35 V18 H360 Q385 18 385 43 V180 Q385 205 410 205 H468" stroke="#bcefff" stroke-width="10" stroke-linecap="round" fill="none"/>
+<path d="M207 35 V18 H360 Q385 18 385 43 V180 Q385 205 410 205 H468" stroke="#3a9cb3" stroke-width="3" stroke-linecap="round" fill="none"/>
+<!-- сосуд с водой -->
+<path d="M445 150 V222 Q445 238 462 238 H650 Q666 238 666 222 V150" fill="#4ac8df" fill-opacity=".17" stroke="#9deafa" stroke-width="4"/>
+<path d="M447 174 Q555 166 664 174 V222 Q664 236 649 236 H463 Q447 236 447 222Z" fill="#36c2db" opacity=".27"/>
+<path d="M445 150 H666" stroke="#c4f8ff" stroke-width="5" stroke-linecap="round"/>
+<!-- перевёрнутая пробирка -->
+<path d="M500 50 Q500 37 513 37 H544 Q557 37 557 50 V173 Q557 186 544 186 H513 Q500 186 500 173Z" fill="url(#glassFill)" stroke="#c5f6ff" stroke-width="4"/>
+<path d="M502 132 H555 V173 Q555 184 544 184 H513 Q502 184 502 173Z" fill="#4bd4e5" opacity=".26"/>
+<text x="528" y="91" fill="#e8ffff" font-size="22" font-weight="800" text-anchor="middle">H₂</text>
+<g class="gas-bubbles" fill="#d7ffff" stroke="#8defff" stroke-width="1.5"><circle cx="470" cy="190" r="5"/><circle cx="482" cy="173" r="4"/><circle cx="495" cy="157" r="5"/><circle cx="523" cy="149" r="4"/></g>
+<text x="205" y="250" fill="#c4e9f2" font-size="13" text-anchor="middle">Реакционная колба</text>
+<text x="555" y="255" fill="#c4e9f2" font-size="13" text-anchor="middle">Сбор газа над водой</text>
+</svg>
+<div class="lab-bubbles"><i style="--x:-18px;--delay:0s"></i><i style="--x:2px;--delay:.5s"></i><i style="--x:22px;--delay:1s"></i><i style="--x:10px;--delay:1.5s"></i></div>
+</div>
+<div class="equation lab-equation">Zn + 2HCl → <span>ZnCl₂ + H₂↑</span></div>
+<p id="labStageCaption">Виртуальный аппарат готов. Рассмотри путь газа: колба → газоотводная трубка → перевёрнутая пробирка над водой.</p>
 <div class="lab-actions"><button class="btn secondary" id="labReset">↺ Начать сначала</button><button class="btn secondary" id="labSoundTest">♫ Проверить звук</button></div>
 <div class="lab-feedback" id="labFeedback" aria-live="polite"></div>
 </div>
 <div class="lab-screen">
 <div class="kicker">ТВОЙ ПРОТОКОЛ ИССЛЕДОВАНИЯ</div>
 <h3>Выполни этапы по порядку</h3>
-<div class="lab-step" id="labStep1"><span class="num">1</span><div><b>Подготовь виртуальную установку</b><small>Рассмотри схему и отметь готовность цифрового оборудования.</small></div></div>
-<div class="lab-step" id="labStep2"><span class="num">2</span><div><b>Запусти модель реакции</b><small>Наблюдай за появлением пузырьков — модель показывает образование газа.</small></div></div>
+<div class="lab-step" id="labStep1"><span class="num">1</span><div><b>Подготовь виртуальную установку</b><small>Рассмотри реакционную колбу, пробку с газоотводной трубкой, сосуд с водой и перевёрнутую пробирку для сбора газа.</small></div></div>
+<div class="lab-step" id="labStep2"><span class="num">2</span><div><b>Запусти модель реакции</b><small>Наблюдай, как пузырьки газа проходят по трубке и накапливаются в пробирке, вытесняя из неё воду.</small></div></div>
 <div class="lab-step" id="labStep3"><span class="num">3</span><div><b>Проведи виртуальную качественную пробу</b><small>Запусти звуковую симуляцию характерного хлопка и прочитай вывод.</small></div></div>
 <div class="lab-actions"><button class="btn" id="labPrepare">1 · Подготовить</button><button class="btn" id="labReact" disabled>2 · Начать реакцию</button><button class="btn" id="labTest" disabled>3 · Проверить газ</button></div>
-<div class="lab-warning">⚠️ Звук хлопка здесь — только цифровая имитация качественной пробы. Водород и его смеси с воздухом пожаро- и взрывоопасны. Не получай и не поджигай газ самостоятельно; реальные демонстрации проводит только учитель с соблюдением лабораторных правил.</div>
+<div class="lab-warning">⚠️ Звук хлопка здесь — только цифровая имитация качественной пробы. Вся установка работает только как цифровая модель. В реальной лаборатории водород и его смеси с воздухом пожаро- и взрывоопасны; практические демонстрации выполняет только учитель по правилам безопасности.</div>
 </div>
 </div>
 </section>
@@ -155,14 +194,14 @@ function playVirtualPop(){
 }
 document.getElementById('labPrepare').addEventListener('click',()=>{
  if(labPrepared)return;labPrepared=true;markLabStep(1);document.getElementById('labReact').disabled=false;
- document.getElementById('labStageCaption').textContent='Цифровая установка подготовлена. Следующий этап — запустить условную модель химической реакции.';
+ document.getElementById('labStageCaption').textContent='Виртуальный аппарат собран: реакционная колба соединена газоотводной трубкой с пробиркой для сбора водорода над водой.';
  showLabMessage('Этап 1 выполнен. Ты подготовил(а) виртуальную лабораторию. Переходи к моделированию реакции.');
  addPoints(5);
 });
 document.getElementById('labReact').addEventListener('click',()=>{
  if(!labPrepared||labReacted)return;labReacted=true;labStage.classList.add('gas');markLabStep(2);document.getElementById('labTest').disabled=false;
- document.getElementById('labStageCaption').textContent='В модели видны пузырьки газа. Это условное изображение выделения водорода.';
- showLabMessage('Наблюдение: в виртуальной установке выделяется газ. Сделай запись в протоколе: «Признак реакции — образование пузырьков газа».');
+ document.getElementById('labStageCaption').textContent='В модели пузырьки водорода движутся по газоотводной трубке и накапливаются в перевёрнутой пробирке над водой.';
+ showLabMessage('Наблюдение: в модели выделяются пузырьки газа, которые поступают в перевёрнутую пробирку и вытесняют из неё воду. Запиши способ сбора водорода.');
  addPoints(5);
 });
 document.getElementById('labTest').addEventListener('click',()=>{
@@ -176,7 +215,7 @@ document.getElementById('labReset').addEventListener('click',()=>{
  labPrepared=false;labReacted=false;labTested=false;labStage.classList.remove('gas');
  [1,2,3].forEach(n=>document.getElementById('labStep'+n).classList.remove('done'));
  document.getElementById('labReact').disabled=true;document.getElementById('labTest').disabled=true;
- document.getElementById('labStageCaption').textContent='Установка готова к виртуальному исследованию. Выбери действие справа.';
+ document.getElementById('labStageCaption').textContent='Виртуальный аппарат готов. Рассмотри путь газа: колба → газоотводная трубка → перевёрнутая пробирка над водой.';
  labFeedback.classList.remove('show');document.getElementById('labPrepare').disabled=false;
 });
 
