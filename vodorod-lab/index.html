@@ -354,8 +354,8 @@ section.section{display:none!important}section.section.active{display:block!impo
 
 
 /* Гарантированно показываем только один экран; главный экран — только две кнопки */
-#experienceSelect{display:block!important}
-#experienceSelect~section.section{display:none!important}
+section#experienceSelect{display:none!important}
+section#experienceSelect.active{display:block!important}
 #experienceSelect~.footer{display:none!important}
 .hero,.stats,.nav{display:none!important}
 section.section[hidden]{display:none!important}
